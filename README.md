@@ -39,7 +39,7 @@ Události se ukládají s časem z internetu (NTP) a každých 20 s se odešlou 
 | `LEAVE` | objekt je 3 s dál než 1 m nebo zmizel; zapíše se i nejmenší vzdálenost a doba přítomnosti |
 | `MODE` | tlačítkem se měření zapnulo nebo vypnulo |
 
-Kanál ThingSpeak má 7 polí:
+[Kanál ThingSpeak](https://thingspeak.mathworks.com/channels/3588355) má 7 polí:
 * Vzdálenost
 * Levý a pravý senzor (v metrech)
 * Zóna
@@ -160,7 +160,12 @@ Každý test je krátký skript, který vyzkouší jednu součástku. Nejdřív 
 
 Všechny testy prošly na sestaveném přístroji 26. 11. 2026. Celý program pak běžel se všemi součástkami a data se zapisovala do ThingSpeaku.
 
+## Ukázka
+Přístroj v provozu 26. 11. 2026. Displej ukazuje vzdálenosti z obou senzorů, poslední událost a stav Wi-Fi a odesílání, LED svítí barvou podle zóny.
+
 https://github.com/user-attachments/assets/d93a8b83-8759-4430-9d88-48450a57c60f
+
+Naměřená data a události si můžete prohlédnout ve veřejném [kanálu ThingSpeak](https://thingspeak.mathworks.com/channels/3588355).
 
 ## Spuštění
 1. Do Pica nahrajte firmware [MicroPython 1.29.0 pro Pico W](https://micropython.org/download/RPI_PICO_W/).
