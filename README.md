@@ -127,7 +127,7 @@ flowchart TD
 * **Vestavěné moduly:** `asyncio`, `machine`, `time`, `network`, `ntptime`, `socket`, `json`, `framebuf`, `micropython`, `sys`
 * **Ovladač displeje:** `sh1106.py` od [robert-hh](https://github.com/robert-hh/SH1106) (licence MIT), ve složce [`src/lib`](src/lib/)
 * **Ostatní moduly** ve složce [`src`](src/) vznikly pro tento projekt
-* **Na počítači:** `mpremote` (nahrání programu do Pica a spouštění testů)
+* **Na počítači:** `mpremote` (nahrání programu do Pica a spouštění testů) a Sphinx (dokumentace kódu)
 
 ## Struktura repozitáře
 * [`src/`](src/) – program, který se nahrává do Pica
@@ -143,6 +143,7 @@ flowchart TD
   * [`lib/`](src/lib/) – převzatý ovladač displeje
 * [`tests/`](tests/) – krátké testy jednotlivých součástek na Picu
 * [`tools/deploy.py`](tools/deploy.py) – nahraje obsah `src/` do Pica
+* [`docs/`](docs/) – zdroje dokumentace kódu pro Sphinx (`conf.py`, `index.rst`, `api/`)
 * [`docs/img/`](docs/img/) – blokové schéma a schémata zapojení
 
 ## Testy součástek
@@ -172,6 +173,12 @@ Naměřená data a události si můžete prohlédnout ve veřejném [kanálu Thi
 2. Zkopírujte [`src/config_example.py`](src/config_example.py) jako `src/config.py` a doplňte název a heslo Wi-Fi (2,4 GHz), číslo kanálu a zápisový klíč ThingSpeak. Soubor `config.py` je v `.gitignore`, takže se do gitu nedostane.
 3. Na počítači spusťte `pip install mpremote` a pak `python tools/deploy.py`, který nahraje obsah `src/` do Pica.
 4. Po resetu se program spustí sám. Když při resetu držíte tlačítko, start se přeskočí a Pico zůstane volné pro testy a vývoj.
+
+## Dokumentace kódu
+Dokumentaci tříd a funkcí vygeneruje Sphinx z docstringů v `src/`:
+1. `pip install -r docs/requirements.txt`
+2. `python -m sphinx -b html docs docs/_build/html`
+3. V prohlížeči otevřete `docs/_build/html/index.html`.
 
 ## Využití AI
 Při vývoji jsme používali AI asistenta Claude (Anthropic). Pomáhal nám navrhnout strukturu programu, psát a kontrolovat kód a testy, nakreslit blokové schéma a podrobné schéma zapojení a formulovat texty v tomto README. Zapojení, měření a testy na hardwaru děláme sami a navržený kód procházíme a upravujeme.

@@ -1,0 +1,4 @@
+wifi
+====
+
+.. automodule:: wifi

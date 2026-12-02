@@ -1,0 +1,4 @@
+button
+======
+
+.. automodule:: button

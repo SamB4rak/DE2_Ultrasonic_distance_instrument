@@ -2,8 +2,8 @@
 
 make_updates() turns queued events into bulk-update entries, one per second;
 bulk_post() sends them as one HTTP request through asyncio streams. Plain HTTP
-sends the write key unencrypted: keep the channel private (the log shows when
-someone was near the device) and regenerate the key after the demo.
+sends the write key unencrypted, so regenerate the key after the demo. The
+channel is public, so its log shows when someone was near the device.
 Credits: the channel and field use follow lab 7 of BPC-DE2 (FEKT VUT).
 
 Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.

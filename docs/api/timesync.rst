@@ -1,0 +1,4 @@
+timesync
+========
+
+.. automodule:: timesync

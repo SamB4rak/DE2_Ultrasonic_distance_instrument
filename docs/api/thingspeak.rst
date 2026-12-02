@@ -1,0 +1,4 @@
+thingspeak
+==========
+
+.. automodule:: thingspeak

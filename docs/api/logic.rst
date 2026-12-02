@@ -1,0 +1,4 @@
+logic
+=====
+
+.. automodule:: logic
