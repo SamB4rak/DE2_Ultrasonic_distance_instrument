@@ -1,8 +1,10 @@
-"""Settings of the ultrasonic distance instrument, grouped by part.
+"""Settings of the instrument, grouped by part.
 
 Times (``*_MS``, ``*_US``, ``*_S``) are whole numbers, because the Pico's
 timing functions don't accept floats; convert seconds with ``* 1000``.
 Distances are in metres, colours are ``(r, g, b)`` with values 0-255.
+
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 # --- General ---
@@ -49,7 +51,6 @@ BUTTON_DEBOUNCE_MS = 40      # raw level stable this long (3 polls)
 # --- Display ---
 DISPLAY_PERIOD_MS = 200
 DISPLAY_RETRY_MS = 2000      # re-initialise a missing display at most this often
-OLED_CONTROLLER = "sh1106"   # or "ssd1306" if the bench test says so
 
 # --- Wi-Fi, clock and ThingSpeak ---
 UPLOAD_PERIOD_S = 20         # try a batch upload this often

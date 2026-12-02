@@ -1,11 +1,10 @@
-"""Driver for the RGB LED module.
+"""Driver for the RGB LED module that shows the zone colour.
 
-The LED shows the colour of the current zone. Each channel (red, green, blue)
-is set by PWM from 0 to 255, so mixed colours like yellow can be tuned. Our
-module is common cathode; common-anode modules work too (the duty is inverted).
+Each channel is set by PWM from 0 to 255, so mixed colours like yellow can be tuned.
+All channels share one PWM frequency (GP12 and GP13 are on the same PWM slice).
+Credits: based on our RGBLed class from lab 3 of BPC-DE2 (FEKT VUT), extended to PWM.
 
-Based on our ``RGBLed`` class from lab 3 of BPC-DE2 (FEKT VUT), extended from
-on/off to PWM colours.
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 from machine import Pin, PWM
@@ -15,14 +14,7 @@ import settings
 
 
 def _clamp(v):
-    """Clamp one channel value to an integer 0-255.
-
-    Args:
-        v (int | float): the requested channel value.
-
-    Returns:
-        int: the value limited to 0-255.
-    """
+    """Return v as an integer limited to 0-255."""
     v = int(v)
     if v < 0:
         return 0
@@ -32,23 +24,11 @@ def _clamp(v):
 
 
 class RGBLed:
-    """An RGB LED on three PWM pins, one 0-255 value per channel.
-
-    All three channels run at one PWM frequency: GP12 and GP13 share PWM
-    slice 6 (GP14 is on slice 7), so they could not run at different
-    frequencies anyway. The pins keep the default 4 mA drive strength, because
-    the rp2 port's ``Pin`` has no drive keyword.
+    """An RGB LED on three PWM pins (GPIO numbers), one 0-255 value per channel; it starts off.
 
     Args:
-        r_pin (int): GPIO number of the red channel.
-        g_pin (int): GPIO number of the green channel.
-        b_pin (int): GPIO number of the blue channel.
-        freq (int | None): PWM frequency in Hz; ``None`` uses
-            ``settings.PWM_FREQ_HZ``.
-        common_anode (bool | None): ``True`` for a common-anode module (the
-            duty is inverted); ``None`` uses ``board.RGB_COMMON_ANODE``.
-
-    The LED starts off.
+        freq (int | None): PWM frequency in Hz; None uses settings.PWM_FREQ_HZ.
+        common_anode (bool | None): True inverts the duty; None uses board.RGB_COMMON_ANODE.
     """
 
     def __init__(self, r_pin, g_pin, b_pin, freq=None, common_anode=None):
@@ -66,15 +46,7 @@ class RGBLed:
         self.off()
 
     def color(self, rgb):
-        """Show a colour.
-
-        Each value is clamped to 0-255 and written as
-        ``duty_u16 = value * 257`` (0-65535), inverted for a common-anode
-        module.
-
-        Args:
-            rgb (tuple): ``(r, g, b)``, each 0-255.
-        """
+        """Show a colour rgb = (r, g, b), each clamped to 0-255; duty_u16 = value * 257."""
         r = _clamp(rgb[0])
         g = _clamp(rgb[1])
         b = _clamp(rgb[2])
@@ -90,21 +62,16 @@ class RGBLed:
         self._current = (r, g, b)
 
     def off(self):
-        """Turn all three channels off (the same as ``color(settings.COLOR_OFF)``)."""
+        """Turn all three channels off."""
         self.color(settings.COLOR_OFF)
 
     @property
     def current(self):
-        """tuple: the last ``(r, g, b)`` set, after clamping, each 0-255."""
+        """tuple: the last (r, g, b) set, after clamping."""
         return self._current
 
     def deinit(self):
-        """Turn the LED off, then stop the three PWM outputs.
-
-        After this the pins are no longer driven. On a common-anode module a
-        pin left low would light its channel, so create a new ``RGBLed`` (or
-        drive the pins high) if the LED must stay dark afterwards.
-        """
+        """Turn the LED off, then stop the PWM outputs (the pins are then undriven)."""
         self.off()
         for pwm in self._pwms:
             pwm.deinit()

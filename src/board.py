@@ -1,13 +1,10 @@
-"""Pin map of the instrument.
+"""Pin map of the instrument (Pico WH on the DFRobot Pico Gravity board).
 
-Raspberry Pi Pico WH on the DFRobot Pico Gravity board. Every module takes
-its pin numbers from here.
+Pins are 3.3 V only: each HC-SR04 Echo goes through a 1 kOhm / 2 kOhm divider,
+and each Trig has 10 kOhm to GND. The HC-SR04s and the relay run from VBUS 5 V
+(Pico pin 40); the relay contacts stay unwired. GP23-25 and GP29 are the Wi-Fi chip's.
 
-    * The Pico's pins are 3.3 V only. Each HC-SR04 Echo goes through a divider
-      (1 kOhm in series, 2 kOhm to GND), and each Trig has 10 kOhm to GND.
-    * The HC-SR04s and the relay run from VBUS 5 V (pin 40). Nothing is
-      connected to the relay contacts.
-    * GP23, GP24, GP25 and GP29 are used by the Wi-Fi chip.
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 PIN_BUTTON = 17

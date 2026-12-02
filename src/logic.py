@@ -1,18 +1,10 @@
-"""Pure application logic of the ultrasonic distance instrument.
+"""Application logic of the instrument: plain computation, no hardware.
 
-Everything here is plain computation with no hardware access: echo time to
-metres, clamping, choosing the nearer sensor, a median-of-3 filter, distance
-zones with hysteresis, the indicator tick rate, display formatting, and the
-event detector that turns the readings into a security-camera-style log
-(SAMPLE, ZONE, ENTER, LEAVE, MODE).
+Echo time to metres, the nearer sensor, a median filter, zones with hysteresis,
+the indicator rate, display formatting and the event detector for the log.
+Times are passed in as ticks_ms values and compared only with ticks_diff.
 
-The module never reads the clock itself: times are passed in as ``now_ms``
-(a ``time.ticks_ms()`` value) and compared only with ``time.ticks_diff``.
-It runs the same on CPython and MicroPython; on the Pico floats are single
-precision, so results agree with the host only within that rounding.
-
-Credits:
-    New code written for this project; nothing reused.
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 import time
@@ -31,29 +23,12 @@ _EV_MODE = 4
 
 
 def echo_to_m(echo_us, c_mps):
-    """Convert a round-trip echo time to a distance.
-
-    Args:
-        echo_us (int | float): echo pulse width (round trip), in microseconds.
-        c_mps (float): speed of sound, in metres per second.
-
-    Returns:
-        float: the one-way distance in metres, ``c * echo_us / 2_000_000``.
-    """
+    """One-way distance in metres from a round-trip echo time (µs) and the speed of sound (m/s)."""
     return c_mps * echo_us / 2_000_000
 
 
 def clamp_distance(d):
-    """Limit a distance to the sensor's useful range.
-
-    Args:
-        d (float | None): distance in metres, or None for no reading.
-
-    Returns:
-        float | None: None if ``d`` is None or farther than ``D_MAX_M`` (no
-        target); ``D_MIN_M`` if ``d`` is closer than that; otherwise ``d``
-        (metres).
-    """
+    """Limit a distance (m or None) to the sensor's range: None beyond D_MAX_M, at least D_MIN_M."""
     if d is None or d > settings.D_MAX_M:
         return None
     if d < settings.D_MIN_M:
@@ -62,16 +37,7 @@ def clamp_distance(d):
 
 
 def nearest(d1, d2):
-    """Pick the nearer of two distances.
-
-    Args:
-        d1 (float | None): left distance in metres, or None.
-        d2 (float | None): right distance in metres, or None.
-
-    Returns:
-        float | None: the smaller of the values that are not None (metres),
-        or None if both are None.
-    """
+    """The smaller of two distances (m), ignoring None; None if both are None."""
     if d1 is None:
         return d2
     if d2 is None:
@@ -83,26 +49,15 @@ class Median3:
     """Median-of-3 filter that tolerates one dropout (one per sensor)."""
 
     def __init__(self):
-        """Create an empty filter."""
         self._hist = []
         self._nones = 0
         self._last = None
 
     def push(self, x):
-        """Add one reading and return the filtered value.
+        """Add a reading x (m or None) and return the median of the last 3 (m or None).
 
-        - A number resets the None counter, is stored (the last 3 are kept)
-          and the median of the stored values is returned: 1 value gives that
-          value, 2 values give their mean, 3 values give the middle one.
-        - One None returns the previous output (one dropout is tolerated).
-        - Two Nones in a row clear the history and return None.
-
-        Args:
-            x (float | None): a distance in metres, or None for a missing
-                reading.
-
-        Returns:
-            float | None: the filtered distance in metres, or None.
+        With fewer values: 1 gives that value, 2 their mean. One None returns
+        the previous output; two Nones in a row clear the history and give None.
         """
         if x is None:
             self._nones += 1
@@ -133,41 +88,17 @@ class Median3:
 
 
 class ZoneTracker:
-    """Distance zone with ``ZONE_HYST_M`` hysteresis.
+    """Distance zone (one of ZONES, in .zone; starts 'clear') with ZONE_HYST_M hysteresis.
 
-    Transitions (H = ``ZONE_HYST_M``, FAR = ``ZONE_FAR_M``,
-    CLOSE = ``ZONE_CLOSE_M``)::
-
-        current  new                   when
-        any      clear                 d is None
-        clear    far / medium / close  d > FAR -> far; d < CLOSE -> close;
-                                       else medium
-        far      close                 d < CLOSE - H
-        far      medium                d < FAR - H (and not close)
-        medium   far                   d > FAR + H
-        medium   close                 d < CLOSE - H
-        close    far                   d > FAR + H
-        close    medium                d > CLOSE + H (and not far)
-
-    The farther jump is checked first. In every other case the zone stays.
-
-    Attributes:
-        zone (str): the current zone, one of ``ZONES``; starts as 'clear'.
+    From 'clear' the zone is set directly; otherwise it changes only once d
+    is ZONE_HYST_M past a limit, so a reading near a limit doesn't flicker.
     """
 
     def __init__(self):
-        """Start in the 'clear' zone."""
         self.zone = "clear"
 
     def update(self, d):
-        """Apply the transition table to a new distance.
-
-        Args:
-            d (float | None): the nearest distance in metres, or None.
-
-        Returns:
-            str: the new zone (also stored in ``.zone``).
-        """
+        """Update and return the zone for the nearest distance d (m or None)."""
         far = settings.ZONE_FAR_M
         close = settings.ZONE_CLOSE_M
         h = settings.ZONE_HYST_M
@@ -205,16 +136,7 @@ class ZoneTracker:
 
 
 def tick_hz(d):
-    """Indicator tick rate for a distance.
-
-    Args:
-        d (float | None): distance in metres, or None.
-
-    Returns:
-        float | None: None for None; ``TICK_HZ_MIN`` (Hz) at
-        ``d >= TICK_D_FAR_M``; ``TICK_HZ_MAX`` at ``d <= TICK_D_NEAR_M``;
-        linear in between.
-    """
+    """Indicator rate in Hz for d (m): TICK_HZ_MIN far, TICK_HZ_MAX near, linear between; None for None."""
     if d is None:
         return None
     if d >= settings.TICK_D_FAR_M:
@@ -227,29 +149,14 @@ def tick_hz(d):
 
 
 def format_m(d):
-    """Format a distance for the display.
-
-    Args:
-        d (float | None): distance in metres, or None.
-
-    Returns:
-        str: '--' for None; otherwise two decimals and ' m', e.g. '0.42 m'.
-    """
+    """Display text of a distance in metres, e.g. '0.42 m', or '--' for None."""
     if d is None:
         return "--"
     return "{:.2f} m".format(d)
 
 
 def bar_fraction(d):
-    """Fill fraction of the display's distance bar.
-
-    Args:
-        d (float | None): distance in metres, or None.
-
-    Returns:
-        float: 0.0 for None; otherwise ``min(d, BAR_FULL_SCALE_M) /
-        BAR_FULL_SCALE_M``, from 0.0 to 1.0.
-    """
+    """Fill fraction 0.0-1.0 of the display bar for d (m), full at BAR_FULL_SCALE_M; 0.0 for None."""
     if d is None:
         return 0.0
     full = settings.BAR_FULL_SCALE_M
@@ -257,35 +164,19 @@ def bar_fraction(d):
 
 
 class EventDetector:
-    """Turns the readings into log events, like a security-camera log.
+    """Turns the readings into log events; call update() once per ranging slot, also while OFF.
 
-    Call ``update`` once per ranging slot, also while OFF. Events:
+    - MODE: the mode changed. ZONE (RUN): the zone changed.
+    - ENTER (RUN): d < ALERT_M for ALERT_CONFIRM calls in a row, stamped at the first; opens a visit.
+    - LEAVE (RUN): outside ALERT_M for LEAVE_HOLD_MS, stamped at the first call outside,
+      with the visit's closest distance and duration in s; RUN -> OFF also closes a visit.
+    - SAMPLE (RUN): every SAMPLE_PERIOD_S.
 
-    - MODE: the mode differs from the previous call (never on the first call).
-    - ZONE (RUN only): the zone differs from the previous call (never on the
-      first call).
-    - ENTER (RUN only, no visit open): d < ``ALERT_M`` for ``ALERT_CONFIRM``
-      calls in a row; stamped with the first of those calls. Opens a visit.
-    - LEAVE (RUN only, visit open): d is None or >= ``ALERT_M`` continuously
-      for ``LEAVE_HOLD_MS``; stamped with the first call outside, with the
-      closest distance of the visit and its duration in whole seconds. If d
-      comes back inside sooner, the visit continues.
-    - SAMPLE (RUN only): ``SAMPLE_PERIOD_S`` after the previous SAMPLE; the
-      first one ``SAMPLE_PERIOD_S`` after RUN starts.
-
-    Switching RUN -> OFF during a visit gives a LEAVE and then the MODE. The
-    LEAVE is stamped when the object left if it was already outside,
-    otherwise now.
-
-    Each event is a tuple ``(t_ms, kind, mode, d, d1, d2, zone, closest,
-    duration_s)``: ``kind`` indexes ``EVENT_NAMES``; ``mode``, ``d``, ``d1``,
-    ``d2`` and ``zone`` are those of the call at ``t_ms`` (for MODE, the new
-    mode); ``closest`` (metres) and ``duration_s`` (int) are set only for
-    LEAVE and are None otherwise.
+    Events are tuples (t_ms, kind, mode, d, d1, d2, zone, closest, duration_s);
+    kind indexes EVENT_NAMES, and closest and duration_s are None except for LEAVE.
     """
 
     def __init__(self):
-        """Create a detector with no history."""
         self._first = True
         self._mode = None
         self._zone = None
@@ -299,20 +190,7 @@ class EventDetector:
         self._out = None        # (t, mode, d, d1, d2, zone) of the first call outside
 
     def update(self, now_ms, mode, d, d1, d2, zone):
-        """Process one ranging slot and return the new events.
-
-        Args:
-            now_ms (int): the current ``time.ticks_ms()`` value (ms).
-            mode (str): 'RUN' or 'OFF'.
-            d (float | None): nearest distance in metres, or None.
-            d1 (float | None): left distance in metres, or None.
-            d2 (float | None): right distance in metres, or None.
-            zone (str): one of ``ZONES`` ('clear' while OFF).
-
-        Returns:
-            list: the new event tuples (often empty), sorted by time; ties in
-            the order of ``EVENT_NAMES``.
-        """
+        """Process one ranging slot (now_ms is ticks_ms; distances in m); return the new events in time order."""
         events = []
         snap = (now_ms, mode, d, d1, d2, zone)
         if self._first:
@@ -336,13 +214,7 @@ class EventDetector:
         return events
 
     def _run_events(self, events, snap, zone):
-        """Add the ZONE, SAMPLE, ENTER and LEAVE events of one RUN call.
-
-        Args:
-            events (list): the list to append event tuples to.
-            snap (tuple): (t_ms, mode, d, d1, d2, zone) of this call.
-            zone (str): this call's zone.
-        """
+        """Append the ZONE, SAMPLE, ENTER and LEAVE events of one RUN call; snap is (t_ms, mode, d, d1, d2, zone)."""
         now_ms = snap[0]
         d = snap[2]
         if self._zone is not None and zone != self._zone:
@@ -381,12 +253,7 @@ class EventDetector:
                 self._emit_leave(events, self._out)
 
     def _emit_leave(self, events, snap):
-        """Append a LEAVE stamped with ``snap`` and close the visit.
-
-        Args:
-            events (list): the list to append the event tuple to.
-            snap (tuple): (t_ms, mode, d, d1, d2, zone) of the LEAVE's call.
-        """
+        """Append a LEAVE stamped with snap and close the visit."""
         duration_s = time.ticks_diff(snap[0], self._t_enter) // 1000
         events.append(snap[:1] + (_EV_LEAVE,) + snap[1:] + (self._closest, duration_s))
         self._visit = False
@@ -395,13 +262,5 @@ class EventDetector:
 
     @staticmethod
     def _event(snap, kind):
-        """Build a non-LEAVE event tuple.
-
-        Args:
-            snap (tuple): (t_ms, mode, d, d1, d2, zone) of the event's call.
-            kind (int): index into ``EVENT_NAMES``.
-
-        Returns:
-            tuple: (t_ms, kind, mode, d, d1, d2, zone, None, None).
-        """
+        """Event tuple of the given kind for snap, without the LEAVE fields."""
         return snap[:1] + (kind,) + snap[1:] + (None, None)

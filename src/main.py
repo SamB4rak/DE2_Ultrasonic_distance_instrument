@@ -1,16 +1,10 @@
-"""Entry point of the ultrasonic distance instrument on the Pico.
+"""Entry point of the instrument on the Pico.
 
-``run()`` builds the hardware in a safe order (the relay first, already off),
-shows a boot screen, then runs the asyncio tasks from ``tasks.py`` until an
-error stops them. Whatever happens, the relay and the LED end up off.
+run() builds the hardware (the relay first, already off) and runs the asyncio
+tasks until an error stops them; the relay and LED always end off. Hold the
+button during reset to skip the start. Without config.py there is no cloud log.
 
-Hold the button while resetting the board to skip the start (safe boot): the
-program then ends at once and the REPL stays free for development.
-
-The Wi-Fi and ThingSpeak settings come from ``config.py`` (not part of the
-repository). Without it the instrument runs without the cloud log.
-
-New code for this project.
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 import asyncio
@@ -32,14 +26,9 @@ from state import State
 
 
 def _network():
-    """The Wi-Fi, ThingSpeak and clock objects, if ``config.py`` exists.
+    """Return (wifi, ts, clock), or (None, None, None) without config.py.
 
-    Constructing ``WiFi`` starts the radio, which blocks for a moment, so
-    this runs before the event loop starts.
-
-    Returns:
-        tuple: ``(wifi, ts, clock)``, or ``(None, None, None)`` without a
-        config (the logger then isn't started).
+    WiFi() switches the radio on, which blocks briefly, so this runs before the event loop.
     """
     try:
         import config
@@ -54,21 +43,9 @@ def _network():
 
 
 def run():
-    """Start the instrument. Never calls ``sys.exit()``.
+    """Start the instrument; any error is printed and shown on a fatal screen.
 
-    On MicroPython ``sys.exit()`` soft-reboots the board, which would run
-    ``main.py`` again, so every way out simply returns.
-
-    1. Reserve memory for error messages from interrupts.
-    2. Safe boot: if the button is held, print a note and return.
-    3. Build the relay first (off from the start), then the LED (off).
-    4. Build the display (boot screen), the sensors, the button, the event
-       detector and, with a config, the network objects; then run
-       ``main()`` until it ends.
-
-    Any ``Exception`` is printed and, if the display works, shown on a fatal
-    screen. In every case (also Ctrl-C) the relay and the LED are switched
-    off at the end.
+    Never calls ``sys.exit()``: on MicroPython it soft-reboots and would run main.py again.
     """
     micropython.alloc_emergency_exception_buf(100)
     if Button.held_at_boot(board.PIN_BUTTON):
@@ -102,20 +79,7 @@ def run():
 
 async def main(state, relay, led, display, s1, s2, button, detector,
                wifi=None, ts=None, clock=None):
-    """Run every task until one of them raises.
-
-    Args:
-        state (State): the shared state.
-        relay (Relay), led (RGBLed), display (Display): the outputs.
-        s1 (HCSR04), s2 (HCSR04): the left and right sensors.
-        button (Button): the RUN/OFF button.
-        detector (logic.EventDetector): the event detector.
-        wifi (WiFi | None), ts (ThingSpeak | None), clock (TimeSync | None):
-            the network objects; the logger runs only if ``wifi`` is given.
-
-    Raises:
-        Exception: whatever ended a task; ``run()`` handles it.
-    """
+    """Run every task until one of them raises; the logger runs only if wifi is given."""
     running = [
         asyncio.create_task(tasks.mode_task(state, button)),
         asyncio.create_task(tasks.ranging_task(state, s1, s2, detector)),

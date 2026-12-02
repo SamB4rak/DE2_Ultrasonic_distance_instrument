@@ -1,7 +1,9 @@
-"""Template for ``config.py``, the file with your Wi-Fi and ThingSpeak details.
+"""Template for config.py, the file with your Wi-Fi and ThingSpeak details.
 
-Copy it to ``src/config.py`` and fill in your own values. ``config.py`` stays
-out of git, and ``tools/deploy.py`` copies it to the Pico.
+Copy it to src/config.py and fill in your own values. config.py stays out of
+git; tools/deploy.py copies it to the Pico.
+
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 WIFI_SSID = "your-2.4GHz-hotspot"

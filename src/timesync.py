@@ -1,22 +1,13 @@
-"""Wall-clock time (UTC) for the event time stamps, from NTP.
+"""Wall-clock time (UTC) from NTP for the event time stamps.
 
-``TimeSync`` asks an NTP server for the time once and remembers one anchor:
-the Unix second it got and the ``time.ticks_ms()`` value right after the
-reply. Any later ``ticks_ms`` value is turned into a Unix second from that
-anchor, so the events carry their own time even while Wi-Fi is down. The RTC
-is never set or read.
+TimeSync keeps one anchor (Unix second, ticks_ms) from the last sync and
+turns any later ticks_ms value into a Unix second, even while Wi-Fi is down.
+The RTC is never used.
+Credits: uses MicroPython's ntptime module (MIT, micropython-lib), as in lab 7
+of BPC-DE2 (FEKT VUT); stamp() uses Howard Hinnant's public-domain
+civil_from_days algorithm (http://howardhinnant.github.io/date_algorithms.html).
 
-``sync()`` blocks: ``ntptime.time()`` does its own DNS lookup (up to several
-seconds when a DNS server doesn't answer), then one UDP exchange with a 1 s
-timeout. MicroPython has no asynchronous NTP, so this is one of the few
-accepted blocking calls. The logger calls it only right after a (re)connect,
-every ``settings.NTP_RESYNC_S`` (6 h), and while not synced at most every
-``settings.NTP_RETRY_S``.
-
-Uses MicroPython's ``ntptime`` module (frozen into the Pico W firmware; MIT
-licence, micropython-lib), as in lab 7 of the course (BPC-DE2, VUT FEKT).
-``stamp()`` converts days to a date with Howard Hinnant's public-domain
-``civil_from_days`` algorithm (http://howardhinnant.github.io/date_algorithms.html).
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 import time
@@ -29,14 +20,7 @@ _EPOCH_2000_S = 946_684_800   # Unix seconds of 2000-01-01 00:00:00 UTC
 
 
 def _civil_from_days(days):
-    """Turn days since 1970-01-01 into a date (proleptic Gregorian).
-
-    Args:
-        days (int): days since 1970-01-01.
-
-    Returns:
-        tuple: ``(year, month, day)``.
-    """
+    """Turn days since 1970-01-01 into (year, month, day)."""
     z = days + 719_468
     era = z // 146_097
     doe = z - era * 146_097
@@ -50,12 +34,11 @@ def _civil_from_days(days):
 
 
 class TimeSync:
-    """Wall-clock time (UTC) for the event stamps, from NTP.
+    """Wall-clock time (UTC) for the event stamps, from an NTP anchor.
 
-    Keeps only an anchor ``(unix_s, ticks_ms)`` and a running age. The age is
-    a total of ``ticks_diff`` steps, so it can't wrap; ``synced`` turns False
-    once the anchor is ``4 * settings.NTP_RESYNC_S`` (24 h) old, long before
-    ``ticks_diff`` itself would wrap (about 6 days).
+    The anchor's age is a running total of ticks_diff steps, so it can't wrap;
+    synced turns False once the anchor is 4 * NTP_RESYNC_S (24 h) old, long
+    before ticks_diff itself would wrap (about 6 days).
     """
 
     def __init__(self):
@@ -67,16 +50,12 @@ class TimeSync:
         self._age_ticks = 0
 
     def sync(self):
-        """Get UTC from NTP and store a new anchor. Blocking.
+        """Get UTC from NTP and store a new anchor; True on success, False keeps the old one.
 
-        Blocks for ``ntptime``'s own DNS lookup (up to several seconds), then
-        up to 1 s for the UDP reply. Call it only outside time-critical
-        moments: after a (re)connect, every ``settings.NTP_RESYNC_S``, and
-        while not synced at most every ``settings.NTP_RETRY_S``.
-
-        Returns:
-            bool: True on success (anchor stored, age reset to 0); False on
-            any error, and the old anchor stays.
+        Blocks: ntptime does its own DNS lookup (up to several seconds), then
+        waits up to 1 s for the reply, and MicroPython has no asynchronous NTP.
+        The logger calls it only after a (re)connect, every NTP_RESYNC_S, and
+        while not synced at most every NTP_RETRY_S.
         """
         try:
             port_s = ntptime.time()
@@ -91,26 +70,12 @@ class TimeSync:
 
     @property
     def synced(self):
-        """Whether the clock can stamp events.
-
-        Returns:
-            bool: True after a successful sync while ``age_s()`` is below
-            ``4 * settings.NTP_RESYNC_S`` (24 h). An older anchor has drifted
-            too far.
-        """
+        """bool: True after a sync while age_s() is below 4 * NTP_RESYNC_S (24 h)."""
         age = self.age_s()
         return age is not None and age < 4 * settings.NTP_RESYNC_S
 
     def age_s(self):
-        """Seconds since the last successful sync.
-
-        Each call adds the ``ticks_diff`` since the previous call to a running
-        total, so the age stays right for any length of time as long as it is
-        called at least every few days (the logger calls it on every pass).
-
-        Returns:
-            int | None: whole seconds, or None if never synced.
-        """
+        """Whole seconds since the last sync, or None; call it at least every few days (the logger does, every pass)."""
         if self._anchor_s is None:
             return None
         now = time.ticks_ms()
@@ -119,36 +84,18 @@ class TimeSync:
         return self._age_ms // 1000
 
     def unix(self, t_ms):
-        """Unix time of a ``time.ticks_ms()`` value.
-
-        ``anchor_unix + (ticks_diff(t_ms, anchor_ticks) + 500) // 1000``.
-        ``ntptime`` drops the fraction of a second, so the anchor is on
-        average 0.5 s early; the added 500 ms centres the error at about
-        +-0.5 s (plus the network delay).
-
-        Args:
-            t_ms (int): a ``time.ticks_ms()`` value, within about 6 days of
-                the anchor.
-
-        Returns:
-            int | None: Unix seconds (UTC), or None if never synced.
-        """
+        """Unix seconds (UTC) of a ticks_ms value within about 6 days of the anchor; None if never synced."""
         if self._anchor_s is None:
             return None
+        # ntptime drops the fraction of a second, so the anchor is 0.5 s early
+        # on average; the extra 500 ms centres the error.
         return self._anchor_s + (time.ticks_diff(t_ms, self._anchor_ticks) + 500) // 1000
 
     @staticmethod
     def stamp(unix_s):
-        """Format a Unix second as ThingSpeak's ``created_at``.
+        """Format Unix seconds as ThingSpeak's created_at, 'YYYY-MM-DD HH:MM:SS +0000'.
 
-        Integer arithmetic only (no ``time.gmtime``), so the result is the
-        same on CPython and on the Pico.
-
-        Args:
-            unix_s (int): Unix seconds (UTC).
-
-        Returns:
-            str: ``'YYYY-MM-DD HH:MM:SS +0000'``.
+        Integer arithmetic only, so the result is the same on the PC and the Pico.
         """
         days, rest = divmod(int(unix_s), 86_400)
         year, month, day = _civil_from_days(days)

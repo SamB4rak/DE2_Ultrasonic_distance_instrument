@@ -1,35 +1,28 @@
 """Shared state of the instrument and the queue of logged events.
 
-One ``State`` object is shared by all tasks. Each attribute has exactly one
-task that writes it; the others only read it. The ``EventQueue`` holds the
-logged events until they are uploaded: the ranging task adds them, the logger
-task reads, drops and expires them. Neither needs a lock, because asyncio
-never interrupts a method halfway.
+Each State attribute has exactly one writer task. The ranging task adds events
+to the EventQueue, and the logger task uploads, drops and expires them. No lock is
+needed: asyncio never interrupts a method halfway.
 
-New code for this project.
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 import time
 
 import settings
 
-# Events older than this are removed: ticks_diff wraps after about 6.2 days,
-# so older events would get wrong time stamps and break the time order.
-_MAX_AGE_MS = 4 * 24 * 3600 * 1000      # 4 days = 345 600 000 ms
+# ticks_diff wraps after about 6.2 days, so older events would get wrong time stamps.
+_MAX_AGE_MS = 4 * 24 * 3600 * 1000      # 4 days
 
 
 class EventQueue:
-    """Bounded, time-ordered queue of event tuples, oldest first.
-
-    Each event is the tuple from ``logic.EventDetector.update()``:
-    ``(t_ms, kind, mode, d, d1, d2, zone, closest, duration_s)``.
+    """Bounded, time-ordered queue of event tuples (from logic.EventDetector), oldest first.
 
     Args:
         maxlen (int): the most events kept; when full, the oldest goes.
 
     Attributes:
-        dropped (int): events removed without being uploaded (overflow or
-            expiry), counted since the start.
+        dropped (int): events removed without being uploaded (overflow or expiry).
     """
 
     def __init__(self, maxlen):
@@ -38,16 +31,9 @@ class EventQueue:
         self.dropped = 0
 
     def add(self, ev):
-        """Insert an event in time order.
+        """Insert ev after every event with the same or an earlier t_ms; drop the oldest if full.
 
-        It goes after every event with the same or an earlier ``t_ms``
-        (compared with ``time.ticks_diff``), so events with equal times keep
-        their arrival order. Usually that is the end; a LEAVE, which carries
-        an earlier time stamp, may go a few places earlier. When the queue is
-        then over its length, the oldest event is dropped and counted.
-
-        Args:
-            ev (tuple): an event tuple; ``ev[0]`` is its ``ticks_ms`` stamp.
+        Usually that is the end; a LEAVE, stamped earlier, may go a few places back.
         """
         q = self._q
         t = ev[0]
@@ -60,30 +46,16 @@ class EventQueue:
             self.dropped += 1
 
     def peek(self):
-        """All queued events, oldest first.
-
-        Returns:
-            list[tuple]: the queue's own list. The caller must not modify it.
-        """
+        """All queued events, oldest first (the queue's own list: don't modify it)."""
         return self._q
 
     def drop(self, n):
-        """Remove the n oldest events (all of them if fewer are queued).
-
-        Args:
-            n (int): how many to remove. The logger passes the number it
-                uploaded, less the events dropped meanwhile (overflow or
-                expiry), which were the oldest of its batch.
-        """
+        """Remove the n oldest events (all of them if fewer are queued)."""
         if n > 0:
             del self._q[:n]
 
     def expire(self, now_ms):
-        """Remove events older than 4 days and count them in ``dropped``.
-
-        Args:
-            now_ms (int): the current ``time.ticks_ms()``.
-        """
+        """Remove events older than 4 days at now_ms (ticks_ms) and count them in dropped."""
         q = self._q
         while q and time.ticks_diff(now_ms, q[0][0]) > _MAX_AGE_MS:
             q.pop(0)
@@ -96,24 +68,12 @@ class EventQueue:
 class State:
     """The single shared object. Each attribute has exactly one writer task.
 
-    Attributes:
-        mode (str): ``'RUN'`` or ``'OFF'``. Writer: mode_task.
-        d1 (float | None): left distance in m (clamped, filtered), None if
-            there is no value. Writer: ranging_task.
-        d2 (float | None): right distance in m. Writer: ranging_task.
-        d (float | None): the nearer valid distance in m. Writer: ranging_task.
-        zone (str): one of ``logic.ZONES``. Writer: ranging_task.
-        last_event (str | None): the newest event's name, e.g. ``'ENTER'``.
-            Writer: ranging_task.
-        events (EventQueue): ``add()`` by ranging_task; ``peek()``,
-            ``drop()`` and ``expire()`` by logger_task.
-        wifi (str): ``'up'``, ``'connecting'`` or ``'down'``. Writer:
-            logger_task.
-        synced (bool): the clock is set from NTP. Writer: logger_task.
-        cloud (str): the last upload's result, ``'ok'``, ``'rej'`` or
-            ``'--'``. Writer: logger_task.
-        faults (set[str]): a subset of ``{'S1', 'S2', 'OLED'}``. ranging_task
-            adds and removes S1 and S2, display_task OLED.
+    - mode_task: mode ('RUN' | 'OFF').
+    - ranging_task: d1, d2, d (left, right, nearer; m or None), zone, last_event,
+      faults S1 and S2, and events.add().
+    - display_task: fault OLED.
+    - logger_task: wifi ('up' | 'connecting' | 'down'), synced, cloud ('ok' | 'rej' | '--'),
+      and events.peek(), drop(), expire().
     """
 
     def __init__(self):

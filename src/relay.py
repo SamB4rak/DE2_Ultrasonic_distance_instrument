@@ -1,15 +1,10 @@
-"""Driver for the relay module.
+"""Driver for the relay module, which clicks once per flash of the RGB LED.
 
-The relay clicks once per flash of the RGB LED. Our module (SRD-05VDC-SL-C on
-a small board) is switched on by a LOW level on its IN pin; modules that
-switch on HIGH work too (``active_low=False``). Nothing is connected to the
-relay contacts.
-
-The pin is created already at the OFF level, in the same call that makes it
-an output, so the relay never clicks while the program starts.
-
+Our SRD-05VDC-SL-C board switches on with LOW on IN; active-high boards work too.
 The relay is rated for 5 operations per second, so callers start pulses at
-least 200 ms apart.
+least 200 ms apart. Nothing is connected to the contacts.
+
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 import asyncio
@@ -21,14 +16,11 @@ import settings
 
 
 class Relay:
-    """A relay module on one GPIO, with polarity-independent on/off.
+    """A relay module on one GPIO; it starts off.
 
     Args:
         pin (int): GPIO number of the module's IN pin.
-        active_low (bool | None): ``True`` if a LOW level switches the relay
-            on; ``None`` uses ``board.RELAY_ACTIVE_LOW``.
-
-    The relay starts off.
+        active_low (bool | None): True if LOW switches it on; None uses board.RELAY_ACTIVE_LOW.
     """
 
     def __init__(self, pin, active_low=None):
@@ -36,34 +28,25 @@ class Relay:
             active_low = board.RELAY_ACTIVE_LOW
         self._on_level = 0 if active_low else 1
         self._off_level = 1 - self._on_level
-        # One call: the pin becomes an output already at the OFF level.
+        # One call: the pin becomes an output already at the OFF level, so no click at start.
         self._pin = Pin(pin, Pin.OUT, value=self._off_level)
 
     def on(self):
-        """Energise the coil (the relay clicks on)."""
+        """Energise the coil."""
         self._pin.value(self._on_level)
 
     def off(self):
-        """Release the coil (the relay clicks off)."""
+        """Release the coil."""
         self._pin.value(self._off_level)
 
     def is_on(self):
-        """Tell whether the coil is energised, whatever the polarity.
-
-        Returns:
-            bool: ``True`` if the pin is at the ON level.
-        """
+        """True if the coil is energised, whatever the polarity."""
         return self._pin.value() == self._on_level
 
     async def pulse(self, ms=None):
-        """Switch the relay on for a short time, then off again.
+        """Switch on for ms milliseconds (None or 0: settings.RELAY_PULSE_MS), then off.
 
-        The relay is switched off in a ``finally`` block, so it ends up off
-        even if the task is cancelled or fails during the pulse.
-
-        Args:
-            ms (int | None): pulse length in ms; ``None`` (or 0) uses
-                ``settings.RELAY_PULSE_MS``.
+        The relay ends up off even if the task is cancelled during the pulse.
         """
         self.on()
         try:

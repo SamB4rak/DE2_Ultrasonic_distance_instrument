@@ -1,15 +1,11 @@
 """Wi-Fi station connection for the Pico W, without blocking the event loop.
 
-``WiFi`` switches the radio on in its constructor. ``connect()`` then polls
-the connection status with ``await asyncio.sleep_ms(250)``, so the other tasks
-keep running while it waits, and it gives up at once when the access point
-reports a failure (e.g. a wrong password).
+connect() polls the status with await asyncio.sleep_ms(250) and gives up at
+once when the access point reports a failure (e.g. a wrong password).
+The SSID and password are never printed or logged.
+Credits: replaces the blocking connect loop of lab 7 of BPC-DE2 (FEKT VUT).
 
-The SSID and password are passed in by ``main.py``. This module never prints
-or logs them.
-
-New code; it replaces the blocking connect loop of the course's lab 7
-(BPC-DE2, VUT FEKT) with an asynchronous one.
+Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, S. Breza, D. Bureš), 2026.
 """
 
 import asyncio
@@ -23,16 +19,10 @@ _POLL_MS = 250
 
 
 class WiFi:
-    """The Pico W's station interface (``network.WLAN(network.STA_IF)``).
+    """The Pico W's station interface.
 
-    Args:
-        ssid (str): the network name.
-        password (str): the network password. Kept only privately; never
-            printed.
-
-    The constructor calls ``active(True)``, which blocks while the radio
-    starts (a few hundred ms). Construct ``WiFi`` before the event loop
-    starts, never inside a task.
+    The constructor calls active(True), which blocks for a few hundred ms
+    while the radio starts: construct it before the event loop, never in a task.
     """
 
     def __init__(self, ssid, password):
@@ -43,20 +33,9 @@ class WiFi:
         self._wlan.active(True)
 
     async def connect(self, timeout_s=None):
-        """Join the network, waiting without blocking.
+        """Join the network within timeout_s (None: WIFI_CONNECT_TIMEOUT_S), polling every 250 ms.
 
-        Calls ``wlan.connect(ssid, password)``, then reads ``wlan.status()``
-        every 250 ms (``await asyncio.sleep_ms(250)`` in between).
-
-        Args:
-            timeout_s (int | None): how long to wait in seconds; None uses
-                ``settings.WIFI_CONNECT_TIMEOUT_S``.
-
-        Returns:
-            bool: True once connected (status ``STAT_GOT_IP``). False at once
-            if the status turns negative (wrong password, no access point,
-            other failure) or the radio raises ``OSError``, or after
-            ``timeout_s``.
+        Returns True once it has an IP; False on a failure status, a radio error or the timeout.
         """
         if timeout_s is None:
             timeout_s = settings.WIFI_CONNECT_TIMEOUT_S
@@ -80,21 +59,12 @@ class WiFi:
             self._connecting = False
 
     def is_connected(self):
-        """Whether the station has a link and an IP address.
-
-        Returns:
-            bool: ``wlan.isconnected()``.
-        """
+        """True if the station has a link and an IP address."""
         return self._wlan.isconnected()
 
     @property
     def state(self):
-        """The connection state, for the display and the logger.
-
-        Returns:
-            str: ``'connecting'`` while ``connect()`` runs, otherwise ``'up'``
-            if connected and ``'down'`` if not.
-        """
+        """str: 'connecting' while connect() runs, otherwise 'up' or 'down'."""
         if self._connecting:
             return "connecting"
         return "up" if self._wlan.isconnected() else "down"
