@@ -160,6 +160,8 @@ Každý test je krátký skript, který vyzkouší jednu součástku. Nejdřív 
 
 Všechny testy prošly na sestaveném přístroji 26. 11. 2026. Celý program pak běžel se všemi součástkami a data se zapisovala do ThingSpeaku.
 
+https://github.com/user-attachments/assets/d93a8b83-8759-4430-9d88-48450a57c60f
+
 ## Spuštění
 1. Do Pica nahrajte firmware [MicroPython 1.29.0 pro Pico W](https://micropython.org/download/RPI_PICO_W/).
 2. Zkopírujte [`src/config_example.py`](src/config_example.py) jako `src/config.py` a doplňte název a heslo Wi-Fi (2,4 GHz), číslo kanálu a zápisový klíč ThingSpeak. Soubor `config.py` je v `.gitignore`, takže se do gitu nedostane.
