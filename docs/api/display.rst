@@ -1,4 +1,4 @@
-display
-=======
+OLED display (``display``)
+==========================
 
 .. automodule:: display

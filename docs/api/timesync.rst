@@ -1,4 +1,4 @@
-timesync
-========
+NTP clock (``timesync``)
+========================
 
 .. automodule:: timesync

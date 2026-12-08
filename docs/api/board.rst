@@ -1,5 +1,5 @@
-board
-=====
+Pins (``board``)
+================
 
 .. automodule:: board
 

@@ -144,7 +144,7 @@ flowchart TD
 * [`tests/`](tests/) – krátké testy jednotlivých součástek na Picu
 * [`tools/deploy.py`](tools/deploy.py) – nahraje obsah `src/` do Pica
 * [`docs/`](docs/) – zdroje dokumentace kódu pro Sphinx (`conf.py`, `index.rst`, `api/`)
-* [`docs/img/`](docs/img/) – blokové schéma a schémata zapojení
+* [`docs/img/`](docs/img/) – blokové schéma, schémata zapojení a fotky
 
 ## Testy součástek
 Každý test je krátký skript, který vyzkouší jednu součástku. Nejdřív se do Pica nahraje `src/` (viz *Spuštění*), pak se test spustí z počítače, například `mpremote run tests/test_led.py`.
@@ -166,6 +166,14 @@ Přístroj v provozu 26. 11. 2026. Displej ukazuje vzdálenosti z obou senzorů,
 
 https://github.com/user-attachments/assets/d93a8b83-8759-4430-9d88-48450a57c60f
 
+Sestava 2. 12. 2026: senzory s děliči napětí, displej s Picem na rozšiřující desce a modul relé.
+
+<p>
+  <img src="docs/img/photo-sensors.jpg" width="32%" alt="Dva senzory HC-SR04 s děliči napětí">
+  <img src="docs/img/photo-display.jpg" width="32%" alt="Displej OLED a Raspberry Pi Pico W na rozšiřující desce">
+  <img src="docs/img/photo-relay.jpg" width="32%" alt="Modul relé">
+</p>
+
 Naměřená data a události si můžete prohlédnout ve veřejném [kanálu ThingSpeak](https://thingspeak.mathworks.com/channels/3588355).
 
 ## Spuštění
@@ -175,7 +183,7 @@ Naměřená data a události si můžete prohlédnout ve veřejném [kanálu Thi
 4. Po resetu se program spustí sám. Když při resetu držíte tlačítko, start se přeskočí a Pico zůstane volné pro testy a vývoj.
 
 ## Dokumentace kódu
-Dokumentaci tříd a funkcí vygeneruje Sphinx z docstringů v `src/`:
+Dokumentace tříd a funkcí je na stránce [samb4rak.github.io/DE2_Ultrasonic_distance_instrument](https://samb4rak.github.io/DE2_Ultrasonic_distance_instrument/). Vytváří ji Sphinx z docstringů v `src/` a po každé změně kódu se sama obnoví. Na vlastním počítači ji sestavíte takto:
 1. `pip install -r docs/requirements.txt`
 2. `python -m sphinx -b html docs docs/_build/html`
 3. V prohlížeči otevřete `docs/_build/html/index.html`.

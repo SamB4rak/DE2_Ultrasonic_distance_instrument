@@ -1,4 +1,4 @@
-main
-====
+Start-up (``main``)
+===================
 
 .. automodule:: main

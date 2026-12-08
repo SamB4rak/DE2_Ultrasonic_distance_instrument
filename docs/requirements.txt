@@ -1,2 +1,3 @@
 # Build the code documentation: python -m sphinx -b html docs docs/_build/html
 sphinx>=8
+furo

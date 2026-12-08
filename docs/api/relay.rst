@@ -1,4 +1,4 @@
-relay
-=====
+Relay (``relay``)
+=================
 
 .. automodule:: relay

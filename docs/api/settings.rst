@@ -1,5 +1,5 @@
-settings
-========
+Settings (``settings``)
+=======================
 
 .. automodule:: settings
 

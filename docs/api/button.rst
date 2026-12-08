@@ -1,4 +1,4 @@
-button
-======
+Button (``button``)
+===================
 
 .. automodule:: button

@@ -22,6 +22,7 @@ language = "en"
 extensions = [
     "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
+    "sphinx.ext.viewcode",    # a [source] link next to every class and function
 ]
 
 napoleon_google_docstring = True
@@ -42,6 +43,14 @@ autodoc_default_options = {
     "undoc-members": True,
     "member-order": "bysource",
 }
+add_module_names = False      # "HCSR04.ping()" instead of "hcsr04.HCSR04.ping()"
 
 exclude_patterns = ["_build", "img"]
-html_theme = "alabaster"
+
+html_theme = "furo"
+html_title = "Ultrasonic distance instrument"
+html_theme_options = {
+    "source_repository": "https://github.com/SamB4rak/DE2_Ultrasonic_distance_instrument/",
+    "source_branch": "main",
+    "source_directory": "docs/",
+}

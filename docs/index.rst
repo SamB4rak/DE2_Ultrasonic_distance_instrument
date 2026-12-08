@@ -8,25 +8,49 @@ distances in metres. The device logs distance events (zone changes, visits
 and a sample every minute) with times from NTP and uploads them to ThingSpeak
 over Wi-Fi; a button switches it between RUN and OFF.
 
+.. image:: img/ultrasonic_block_diagram.svg
+   :alt: Block diagram: the Pico W with both sensors (5 V, Echo through a divider), the button, the RGB LED, the relay, the OLED and the Wi-Fi link to ThingSpeak and NTP
+   :width: 100%
+
 The program runs on MicroPython. This documentation is generated from the
 docstrings of the modules in ``src/``.
 
 .. toctree::
    :maxdepth: 1
-   :caption: Modules
+   :caption: Program
 
    api/main
    api/tasks
    api/state
-   api/logic
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Measuring and logic
+
    api/hcsr04
+   api/logic
+
+.. toctree::
+   :maxdepth: 1
+   :caption: LED, relay, display and button
+
    api/rgb_led
    api/relay
-   api/button
    api/display
+   api/button
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Wi-Fi, clock and upload
+
    api/wifi
    api/timesync
    api/thingspeak
+
+.. toctree::
+   :maxdepth: 1
+   :caption: Pins and settings
+
    api/board
    api/settings
 

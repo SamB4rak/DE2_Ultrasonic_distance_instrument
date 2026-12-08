@@ -1,4 +1,4 @@
-state
-=====
+Shared state (``state``)
+========================
 
 .. automodule:: state
