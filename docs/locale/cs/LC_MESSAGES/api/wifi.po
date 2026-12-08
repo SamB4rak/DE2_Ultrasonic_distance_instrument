@@ -1,0 +1,98 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/wifi.rst:2
+msgid "Wi-Fi (``wifi``)"
+msgstr ""
+
+#: of wifi:1
+msgid ""
+"Wi-Fi station connection for the Pico W, without blocking the event loop."
+msgstr "Připojení Pica W k síti Wi-Fi bez blokování smyčky událostí."
+
+#: of wifi:3
+msgid ""
+"connect() polls the status with await asyncio.sleep_ms(250) and gives up at "
+"once when the access point reports a failure (e.g. a wrong password). The "
+"SSID and password are never printed or logged. Credits: replaces the "
+"blocking connect loop of lab 7 of BPC-DE2 (FEKT VUT)."
+msgstr ""
+"connect() zjišťuje stav přes await asyncio.sleep_ms(250) a vzdá to hned, "
+"jakmile přístupový bod ohlásí chybu (např. špatné heslo). SSID a heslo se "
+"nikdy nevypisují ani nezapisují do záznamu. Zdroj: nahrazuje blokující "
+"smyčku připojení ze 7. cvičení BPC-DE2 (FEKT VUT)."
+
+#: of wifi:8
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: of wifi.WiFi:1
+msgid "The Pico W's station interface."
+msgstr "Rozhraní Pica W v režimu stanice (STA)."
+
+#: of wifi.WiFi:3
+msgid ""
+"The constructor calls active(True), which blocks for a few hundred ms while "
+"the radio starts: construct it before the event loop, never in a task."
+msgstr ""
+"Konstruktor volá active(True), které blokuje několik set ms, než se rádio "
+"spustí: objekt vytvářejte před smyčkou událostí, nikdy v úloze."
+
+#: of wifi.WiFi.connect:1
+msgid ""
+"Join the network within timeout_s (None: WIFI_CONNECT_TIMEOUT_S), polling "
+"every 250 ms."
+msgstr ""
+"Připojí se k síti do timeout_s (None: WIFI_CONNECT_TIMEOUT_S); stav zjišťuje"
+" každých 250 ms."
+
+#: of wifi.WiFi.connect:3
+msgid ""
+"Returns True once it has an IP; False on a failure status, a radio error or "
+"the timeout."
+msgstr ""
+"Vrátí True, jakmile má IP adresu; False při chybovém stavu, chybě rádia nebo"
+" vypršení času."
+
+#: of wifi.WiFi.is_connected:1
+msgid "True if the station has a link and an IP address."
+msgstr "True, pokud je stanice připojená a má IP adresu."
+
+#: of wifi.WiFi.state:1
+msgid "'connecting' while connect() runs, otherwise 'up' or 'down'."
+msgstr "'connecting', dokud běží connect(), jinak 'up' nebo 'down'."
+
+#: of wifi.WiFi.state
+msgid "type"
+msgstr "typ"
+
+#: of wifi.WiFi.state:3
+msgid "str"
+msgstr ""
+
+#: of wifi.WiFi.disconnect:1
+msgid "Leave the network (the radio stays on)."
+msgstr "Odpojí se od sítě (rádio zůstane zapnuté)."

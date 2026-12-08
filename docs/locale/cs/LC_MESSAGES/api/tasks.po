@@ -1,0 +1,127 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/tasks.rst:2
+msgid "The five tasks (``tasks``)"
+msgstr "Pět úloh (``tasks``)"
+
+#: of tasks:1
+msgid "The five asyncio tasks: mode, ranging, indicator, display and logger."
+msgstr "Pět úloh asyncio: tlačítko, měření, LED a relé, displej a cloud."
+
+#: of tasks:3
+msgid ""
+"All tasks share one State object; each attribute has one writer. Periods are"
+" whole milliseconds, because sleep_ms and ticks_add refuse floats. Only the "
+"logger's rare DNS lookup and NTP sync block, as MicroPython has no "
+"asynchronous versions."
+msgstr ""
+"Všechny úlohy sdílejí jeden objekt State; každý atribut zapisuje jediná "
+"úloha. Periody jsou celé milisekundy, protože sleep_ms a ticks_add "
+"nepřijímají desetinná čísla. Blokuje jen občasné hledání v DNS a nastavení "
+"času z NTP v úloze cloudu, protože MicroPython nemá jejich asynchronní "
+"verze."
+
+#: of tasks:7
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: of tasks.mode_task:1
+msgid ""
+"Toggle state.mode between RUN and OFF on each press; polls every "
+"BUTTON_POLL_MS."
+msgstr ""
+"Každým stiskem přepne state.mode mezi RUN a OFF; tlačítko čte každých "
+"BUTTON_POLL_MS."
+
+#: of tasks.ranging_task:1
+msgid ""
+"Ping s1 (left) and s2 (right) in turn, one per RANGING_SLOT_MS slot, and "
+"keep d1, d2, d, zone and the S1/S2 faults."
+msgstr ""
+"Střídavě měří s1 (levý) a s2 (pravý), jeden v každém slotu RANGING_SLOT_MS, "
+"a udržuje d1, d2, d, zone a poruchy S1/S2."
+
+#: of tasks.ranging_task:3
+msgid ""
+"Each slot reads state.mode once (the button may toggle it during a ping). "
+"While OFF it doesn't ping and clears the readings once. In every slot it "
+"runs the event detector and queues its events."
+msgstr ""
+"V každém slotu přečte state.mode jen jednou (tlačítko ho může přepnout během"
+" měření). Ve stavu OFF neměří a jednou vymaže naměřené hodnoty. V každém "
+"slotu spustí detektor událostí a jeho události zařadí do fronty."
+
+#: of tasks.indicator_task:1
+msgid ""
+"Show the zone on the LED and click the relay once per flash, every "
+"INDICATOR_STEP_MS."
+msgstr ""
+"Ukazuje zónu na LED a při každém bliknutí cvakne relé; běží každých "
+"INDICATOR_STEP_MS."
+
+#: of tasks.indicator_task:3
+msgid ""
+"OFF is blue, a fault magenta, a clear zone steady green, all with the relay "
+"off. Otherwise each tick at logic.tick_hz(d) lights the zone colour for half"
+" a period and starts one relay pulse. A zone change ticks at once, but "
+"pulses start at least 1000 / TICK_HZ_MAX ms (200 ms) apart, the relay's "
+"rating."
+msgstr ""
+"OFF je modrá, porucha fialová, volná zóna trvale zelená, vše s vypnutým "
+"relé. Jinak každý tik s frekvencí logic.tick_hz(d) rozsvítí barvu zóny na "
+"polovinu periody a spustí jeden impulz relé. Změna zóny vyvolá tik hned, ale"
+" impulzy začínají nejméně 1000 / TICK_HZ_MAX ms (200 ms) od sebe, víc relé "
+"nesnese."
+
+#: of tasks.display_task:1
+msgid ""
+"Draw and send the screen every DISPLAY_PERIOD_MS; the OLED fault follows "
+"display.ok."
+msgstr ""
+"Každých DISPLAY_PERIOD_MS vykreslí a pošle obrazovku; porucha OLED se řídí "
+"podle display.ok."
+
+#: of tasks.logger_task:1
+msgid ""
+"Keep Wi-Fi and the clock up and upload the logged events in batches, about "
+"once a second."
+msgstr ""
+"Udržuje připojení Wi-Fi a čas a odesílá zaznamenané události v dávkách; běží"
+" zhruba jednou za sekundu."
+
+#: of tasks.logger_task:3
+msgid ""
+"Not connected: connect (retry after WIFI_RETRY_S), resolve the host and sync"
+" the clock. Connected: re-sync every NTP_RESYNC_S, and every UPLOAD_PERIOD_S"
+" (at least UPLOAD_MIN_GAP_S apart) send a batch. An accepted batch is "
+"dropped from the queue; a rejected or failed one is kept for the next try."
+msgstr ""
+"Bez připojení: připojí se (další pokus po WIFI_RETRY_S), zjistí adresu "
+"serveru a nastaví čas. S připojením: každých NTP_RESYNC_S znovu nastaví čas "
+"a každých UPLOAD_PERIOD_S (nejméně UPLOAD_MIN_GAP_S od sebe) pošle dávku. "
+"Přijatá dávka se z fronty odebere; odmítnutá nebo neúspěšná zůstane pro "
+"další pokus."

@@ -1,0 +1,144 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/display.rst:2
+msgid "OLED display (``display``)"
+msgstr "Displej OLED (``display``)"
+
+#: display:1 of
+msgid "Driver for the 1.3\" SH1106 OLED display (128 x 64 pixels, I2C)."
+msgstr "Ovladač displeje OLED SH1106 1,3″ (128 × 64 pixelů, I2C)."
+
+#: display:3 of
+msgid ""
+"render() and message() draw into a RAM framebuffer; flush() sends only the "
+"changed 8-pixel pages, one per write, yielding between them. A missing "
+"display sets ok False, and flush() retries at most every DISPLAY_RETRY_MS. "
+"Credits: uses lib/sh1106.py by R. Dopieralski, R. Hammelrath and T. Weber "
+"(https://github.com/robert-hh/SH1106, MIT)."
+msgstr ""
+"render() a message() kreslí do snímkové paměti v RAM; flush() posílá jen "
+"změněné stránky po 8 řádcích pixelů, každou zvlášť, a mezi nimi pustí ke "
+"slovu ostatní úlohy. Chybějící displej nastaví ok na False a flush() ho "
+"zkusí znovu spustit nejvýš jednou za DISPLAY_RETRY_MS. Zdroj: používá "
+"lib/sh1106.py (autoři R. Dopieralski, R. Hammelrath a T. Weber, "
+"https://github.com/robert-hh/SH1106, MIT)."
+
+#: display:9 of
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: display.Display:1 of
+msgid "The OLED display: draws into RAM, sends one page per await."
+msgstr "Displej OLED: kreslí do RAM a na každé await pošle jednu stránku."
+
+#: ../../api/display.rst
+msgid "Parameters"
+msgstr "Parametry"
+
+#: display.Display:3 of
+msgid "the bus the display is on."
+msgstr "sběrnice, na které je displej."
+
+#: display.Display:5 of
+msgid "7-bit I2C address; None uses board.ADDR_OLED."
+msgstr "7bitová adresa I2C; None znamená board.ADDR_OLED."
+
+#: display.Display:7 of
+msgid "width in pixels."
+msgstr "šířka v pixelech."
+
+#: display.Display:9 of
+msgid "height in pixels (a multiple of 8)."
+msgstr "výška v pixelech (násobek 8)."
+
+#: display.Display:12 of
+msgid "A missing or failing display never raises: ok is False instead."
+msgstr ""
+"Chybějící nebo vadný displej nikdy nevyvolá výjimku: místo toho je ok rovno "
+"False."
+
+#: display.Display.ok:1 of
+msgid "True while the display answers on the bus."
+msgstr "True, dokud displej na sběrnici odpovídá."
+
+#: display.Display.ok of
+msgid "type"
+msgstr "typ"
+
+#: display.Display.ok:3 of
+msgid "bool"
+msgstr ""
+
+#: display.Display.render:1 of
+msgid "Draw the whole screen into the framebuffer (no I2C traffic)."
+msgstr "Vykreslí celou obrazovku do snímkové paměti (bez komunikace po I2C)."
+
+#: display.Display.render:3 of
+msgid ""
+"any object with the shared state's attributes mode, d1, d2, d (metres or "
+"None), wifi, faults, last_event, events, synced and cloud. Unknown values "
+"show as \"--\"."
+msgstr ""
+"libovolný objekt s atributy sdíleného stavu mode, d1, d2, d (v metrech nebo "
+"None), wifi, faults, last_event, events, synced a cloud. Neznámé hodnoty se "
+"zobrazí jako „--“."
+
+#: display.Display.message:1 of
+msgid ""
+"Draw a boot or fatal screen: two lines, each cut to 16 characters (no I2C "
+"traffic)."
+msgstr ""
+"Vykreslí úvodní obrazovku nebo obrazovku fatální chyby: dva řádky, každý "
+"zkrácený na 16 znaků (bez komunikace po I2C)."
+
+#: display.Display.flush:1 of
+msgid "Send the changed pages, yielding after every page."
+msgstr ""
+"Pošle změněné stránky a po každé stránce pustí ke slovu ostatní úlohy."
+
+#: display.Display.flush:3 of
+msgid ""
+"A page takes about 3 ms at 400 kHz (12 ms at 100 kHz), so the loop is never "
+"held longer than one page. While ok is False, it retries the start at most "
+"every DISPLAY_RETRY_MS. An OSError sets ok False."
+msgstr ""
+"Jedna stránka trvá asi 3 ms při 400 kHz (12 ms při 100 kHz), takže smyčka "
+"nikdy nečeká déle než na jednu stránku. Dokud je ok False, zkouší displej "
+"znovu spustit nejvýš jednou za DISPLAY_RETRY_MS. Výjimka OSError nastaví ok "
+"na False."
+
+#: display.Display.show_now:1 of
+msgid "Send the whole frame, blocking for about 25 ms."
+msgstr "Pošle celý snímek a blokuje přitom asi 25 ms."
+
+#: display.Display.show_now:3 of
+msgid ""
+"Only for the boot and fatal screens, outside the event loop. Never raises: a"
+" failure sets ok False."
+msgstr ""
+"Jen pro úvodní obrazovku a obrazovku fatální chyby, mimo smyčku událostí. "
+"Nikdy nevyvolá výjimku: chyba nastaví ok na False."

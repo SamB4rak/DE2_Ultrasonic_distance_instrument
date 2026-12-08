@@ -1,0 +1,132 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/timesync.rst:2
+msgid "NTP clock (``timesync``)"
+msgstr "Čas z NTP (``timesync``)"
+
+#: of timesync:1
+msgid "Wall-clock time (UTC) from NTP for the event time stamps."
+msgstr "Skutečný čas (UTC) z NTP pro časy událostí."
+
+#: of timesync:3
+msgid ""
+"TimeSync keeps one anchor (Unix second, ticks_ms) from the last sync and "
+"turns any later ticks_ms value into a Unix second, even while Wi-Fi is down."
+" The RTC is never used. Credits: uses MicroPython's ntptime module (MIT, "
+"micropython-lib), as in lab 7 of BPC-DE2 (FEKT VUT); stamp() uses Howard "
+"Hinnant's public-domain civil_from_days algorithm "
+"(http://howardhinnant.github.io/date_algorithms.html)."
+msgstr ""
+"TimeSync si z poslední synchronizace pamatuje jeden bod (unixová sekunda, "
+"ticks_ms) a podle něj převede každou pozdější hodnotu ticks_ms na unixovou "
+"sekundu, i bez připojení k Wi-Fi. Obvod RTC se nepoužívá. Zdroj: používá "
+"modul ntptime z MicroPythonu (MIT, micropython-lib) jako 7. cvičení BPC-DE2 "
+"(FEKT VUT); stamp() používá algoritmus civil_from_days, který Howard Hinnant"
+" uvolnil jako volné dílo "
+"(http://howardhinnant.github.io/date_algorithms.html)."
+
+#: of timesync:10
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: of timesync.TimeSync:1
+msgid "Wall-clock time (UTC) for the event stamps, from an NTP anchor."
+msgstr ""
+"Skutečný čas (UTC) pro časy událostí, odvozený z bodu synchronizace NTP."
+
+#: of timesync.TimeSync:3
+msgid ""
+"The anchor's age is a running total of ticks_diff steps, so it can't wrap; "
+"synced turns False once the anchor is 4 * NTP_RESYNC_S (24 h) old, long "
+"before ticks_diff itself would wrap (about 6 days)."
+msgstr ""
+"Stáří bodu synchronizace se průběžně sčítá z kroků ticks_diff, takže "
+"nepřeteče; synced přejde na False, jakmile je bod starý 4 * NTP_RESYNC_S (24"
+" h), tedy dlouho předtím, než by přetekl samotný ticks_diff (asi po 6 "
+"dnech)."
+
+#: of timesync.TimeSync.sync:1
+msgid ""
+"Get UTC from NTP and store a new anchor; True on success, False keeps the "
+"old one."
+msgstr ""
+"Zjistí UTC z NTP a uloží nový bod synchronizace; True při úspěchu, při False"
+" zůstane starý."
+
+#: of timesync.TimeSync.sync:3
+msgid ""
+"Blocks: ntptime does its own DNS lookup (up to several seconds), then waits "
+"up to 1 s for the reply, and MicroPython has no asynchronous NTP. The logger"
+" calls it only after a (re)connect, every NTP_RESYNC_S, and while not synced"
+" at most every NTP_RETRY_S."
+msgstr ""
+"Blokuje: ntptime si sám hledá adresu v DNS (i několik sekund), pak čeká na "
+"odpověď až 1 s a MicroPython nemá asynchronní NTP. Úloha cloudu ho volá jen "
+"po (opětovném) připojení, každých NTP_RESYNC_S a bez nastaveného času nejvýš"
+" jednou za NTP_RETRY_S."
+
+#: of timesync.TimeSync.synced:1
+msgid "True after a sync while age_s() is below 4 * NTP_RESYNC_S (24 h)."
+msgstr ""
+"True po synchronizaci, dokud je age_s() menší než 4 * NTP_RESYNC_S (24 h)."
+
+#: of timesync.TimeSync.synced
+msgid "type"
+msgstr "typ"
+
+#: of timesync.TimeSync.synced:3
+msgid "bool"
+msgstr ""
+
+#: of timesync.TimeSync.age_s:1
+msgid ""
+"Whole seconds since the last sync, or None; call it at least every few days "
+"(the logger does, every pass)."
+msgstr ""
+"Celé sekundy od poslední synchronizace, nebo None; volejte ji aspoň jednou "
+"za pár dní (úloha cloudu to dělá při každém průchodu)."
+
+#: of timesync.TimeSync.unix:1
+msgid ""
+"Unix seconds (UTC) of a ticks_ms value within about 6 days of the anchor; "
+"None if never synced."
+msgstr ""
+"Unixové sekundy (UTC) pro hodnotu ticks_ms do zhruba 6 dnů od bodu "
+"synchronizace; None, pokud synchronizace ještě neproběhla."
+
+#: of timesync.TimeSync.stamp:1
+msgid ""
+"Format Unix seconds as ThingSpeak's created_at, 'YYYY-MM-DD HH:MM:SS +0000'."
+msgstr ""
+"Převede unixové sekundy na text created_at pro ThingSpeak, 'YYYY-MM-DD "
+"HH:MM:SS +0000'."
+
+#: of timesync.TimeSync.stamp:3
+msgid ""
+"Integer arithmetic only, so the result is the same on the PC and the Pico."
+msgstr ""
+"Jen celočíselná aritmetika, takže výsledek je stejný na počítači i na Picu."

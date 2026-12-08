@@ -1,0 +1,103 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../index.rst:18
+msgid "Program"
+msgstr "Program"
+
+#: ../../index.rst:26
+msgid "Measuring and logic"
+msgstr "Měření a logika"
+
+#: ../../index.rst:33
+msgid "LED, relay, display and button"
+msgstr "LED, relé, displej a tlačítko"
+
+#: ../../index.rst:42
+msgid "Wi-Fi, clock and upload"
+msgstr "Wi-Fi, čas a odesílání"
+
+#: ../../index.rst:50
+msgid "Pins and settings"
+msgstr "Piny a nastavení"
+
+#: ../../index.rst:2
+msgid "Ultrasonic distance instrument"
+msgstr "Ultrazvukový měřič vzdálenosti"
+
+#: ../../index.rst:4
+msgid ""
+"A Raspberry Pi Pico W measures distance with two HC-SR04 ultrasonic sensors."
+" The nearer valid distance sets the colour of an RGB LED (the zone) and how "
+"fast it flashes, and a relay clicks once per flash; an SH1106 OLED shows "
+"both distances in metres. The device logs distance events (zone changes, "
+"visits and a sample every minute) with times from NTP and uploads them to "
+"ThingSpeak over Wi-Fi; a button switches it between RUN and OFF."
+msgstr ""
+"Raspberry Pi Pico W měří vzdálenost dvěma ultrazvukovými senzory HC-SR04. "
+"Podle bližší platné vzdálenosti se určí barva RGB LED (zóna) a rychlost "
+"blikání a relé cvakne při každém bliknutí; displej OLED SH1106 ukazuje "
+"vzdálenosti z obou senzorů v metrech. Přístroj zaznamenává události (změny "
+"zóny, návštěvy a jednou za minutu aktuální měření) s časem z NTP a přes Wi-"
+"Fi je posílá do ThingSpeaku; tlačítkem se přepíná mezi RUN a OFF."
+
+#: ../../index.rst:11
+msgid ""
+"Block diagram: the Pico W with both sensors (5 V, Echo through a divider), "
+"the button, the RGB LED, the relay, the OLED and the Wi-Fi link to "
+"ThingSpeak and NTP"
+msgstr ""
+"Blokové schéma: Pico W s oběma senzory (5 V, Echo přes dělič napětí), "
+"tlačítkem, RGB LED, relé, displejem OLED a připojením přes Wi-Fi k "
+"ThingSpeaku a NTP"
+
+#: ../../index.rst:15
+msgid ""
+"The program runs on MicroPython. This documentation is generated from the "
+"docstrings of the modules in ``src/``."
+msgstr ""
+"Program běží v MicroPythonu. Tato dokumentace se generuje z docstringů "
+"modulů ve složce ``src/``."
+
+#: ../../index.rst:58
+msgid "Third-party code"
+msgstr "Převzatý kód"
+
+#: ../../index.rst:60
+msgid ""
+"``src/lib/sh1106.py`` is the MicroPython SH1106 OLED driver by Radomir "
+"Dopieralski, Robert Hammelrath and Tim Weber (https://github.com/robert-"
+"hh/SH1106, MIT licence). It is used unchanged and is not documented here; "
+"``display`` builds on it."
+msgstr ""
+"``src/lib/sh1106.py`` je ovladač displeje OLED SH1106 pro MicroPython "
+"(autoři Radomir Dopieralski, Robert Hammelrath a Tim Weber, "
+"https://github.com/robert-hh/SH1106, licence MIT). Používá se beze změn a "
+"tady není popsaný; vychází z něj modul ``display``."
+
+#: ../../index.rst:65
+msgid ""
+"``config.py`` (Wi-Fi and ThingSpeak settings, written by each user from "
+"``config_example.py``) is not part of the documentation."
+msgstr ""
+"``config.py`` (nastavení Wi-Fi a ThingSpeaku, které si každý vytvoří z "
+"``config_example.py``) do dokumentace nepatří."

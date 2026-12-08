@@ -1,0 +1,193 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/logic.rst:2
+msgid "Distances, zones and events (``logic``)"
+msgstr "Vzdálenosti, zóny a události (``logic``)"
+
+#: logic:1 of
+msgid "Application logic of the instrument: plain computation, no hardware."
+msgstr "Logika přístroje: jen výpočty, žádný hardware."
+
+#: logic:3 of
+msgid ""
+"Echo time to metres, the nearer sensor, a median filter, zones with "
+"hysteresis, the indicator rate, display formatting and the event detector "
+"for the log. Times are passed in as ticks_ms values and compared only with "
+"ticks_diff."
+msgstr ""
+"Převod doby ozvěny na metry, bližší senzor, mediánový filtr, zóny s "
+"hysterezí, rychlost indikace, texty pro displej a detektor událostí pro "
+"záznam. Časy se předávají jako hodnoty ticks_ms a porovnávají se jen funkcí "
+"ticks_diff."
+
+#: logic:7 of
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: logic.echo_to_m:1 of
+msgid ""
+"One-way distance in metres from a round-trip echo time (µs) and the speed of"
+" sound (m/s)."
+msgstr ""
+"Vzdálenost k překážce v metrech z doby ozvěny tam a zpět (µs) a rychlosti "
+"zvuku (m/s)."
+
+#: logic.clamp_distance:1 of
+msgid ""
+"Limit a distance (m or None) to the sensor's range: None beyond D_MAX_M, at "
+"least D_MIN_M."
+msgstr ""
+"Omezí vzdálenost (m nebo None) na rozsah senzoru: za D_MAX_M vrátí None, "
+"jinak nejméně D_MIN_M."
+
+#: logic.nearest:1 of
+msgid ""
+"The smaller of two distances (m), ignoring None; None if both are None."
+msgstr ""
+"Menší ze dvou vzdáleností (m), None se přeskočí; None, pokud jsou obě None."
+
+#: logic.Median3:1 of
+msgid "Median-of-3 filter that tolerates one dropout (one per sensor)."
+msgstr ""
+"Mediánový filtr ze 3 hodnot, který snese jeden výpadek (jeden filtr pro "
+"každý senzor)."
+
+#: logic.Median3.push:1 of
+msgid ""
+"Add a reading x (m or None) and return the median of the last 3 (m or None)."
+msgstr ""
+"Přidá měření x (m nebo None) a vrátí medián posledních 3 (m nebo None)."
+
+#: logic.Median3.push:3 of
+msgid ""
+"With fewer values: 1 gives that value, 2 their mean. One None returns the "
+"previous output; two Nones in a row clear the history and give None."
+msgstr ""
+"Při menším počtu hodnot: z 1 hodnoty vrátí ji samotnou, ze 2 jejich průměr. "
+"Jedno None vrátí předchozí výstup; dvě None za sebou vymažou historii a "
+"vrátí None."
+
+#: logic.Median3.reset:1 of
+msgid "Clear the history, the None counter and the last output."
+msgstr "Vymaže historii, počítadlo None a poslední výstup."
+
+#: logic.ZoneTracker:1 of
+msgid ""
+"Distance zone (one of ZONES, in .zone; starts 'clear') with ZONE_HYST_M "
+"hysteresis."
+msgstr ""
+"Zóna podle vzdálenosti (jedna ze ZONES, v .zone; začíná jako 'clear') s "
+"hysterezí ZONE_HYST_M."
+
+#: logic.ZoneTracker:3 of
+msgid ""
+"From 'clear' the zone is set directly; otherwise it changes only once d is "
+"ZONE_HYST_M past a limit, so a reading near a limit doesn't flicker."
+msgstr ""
+"Ze zóny 'clear' se nová zóna nastaví hned; jinak se změní, až když d "
+"překročí hranici o ZONE_HYST_M, takže měření blízko hranice nepřeskakuje."
+
+#: logic.ZoneTracker.update:1 of
+msgid "Update and return the zone for the nearest distance d (m or None)."
+msgstr "Aktualizuje a vrátí zónu pro nejbližší vzdálenost d (m nebo None)."
+
+#: logic.ZoneTracker.reset:1 of
+msgid "Go back to the 'clear' zone."
+msgstr "Vrátí se do zóny 'clear'."
+
+#: logic.tick_hz:1 of
+msgid ""
+"Indicator rate in Hz for d (m): TICK_HZ_MIN far, TICK_HZ_MAX near, linear "
+"between; None for None."
+msgstr ""
+"Rychlost indikace v Hz pro d (m): daleko TICK_HZ_MIN, blízko TICK_HZ_MAX, "
+"mezi nimi lineárně; pro None vrátí None."
+
+#: logic.format_m:1 of
+msgid "Display text of a distance in metres, e.g. '0.42 m', or '--' for None."
+msgstr ""
+"Text vzdálenosti v metrech pro displej, např. '0.42 m', pro None '--'."
+
+#: logic.bar_fraction:1 of
+msgid ""
+"Fill fraction 0.0-1.0 of the display bar for d (m), full at "
+"BAR_FULL_SCALE_M; 0.0 for None."
+msgstr ""
+"Zaplnění pruhu na displeji od 0.0 do 1.0 pro d (m), plný při "
+"BAR_FULL_SCALE_M; pro None 0.0."
+
+#: logic.EventDetector:1 of
+msgid ""
+"Turns the readings into log events; call update() once per ranging slot, "
+"also while OFF."
+msgstr ""
+"Převádí měření na události pro záznam; update() se volá jednou v každém "
+"slotu měření, i ve stavu OFF."
+
+#: logic.EventDetector:3 of
+msgid "MODE: the mode changed. ZONE (RUN): the zone changed."
+msgstr "MODE: změnil se režim. ZONE (RUN): změnila se zóna."
+
+#: logic.EventDetector:4 of
+msgid ""
+"ENTER (RUN): d < ALERT_M for ALERT_CONFIRM calls in a row, stamped at the "
+"first; opens a visit."
+msgstr ""
+"ENTER (RUN): d < ALERT_M v ALERT_CONFIRM voláních za sebou, s časem prvního "
+"z nich; začíná návštěvu."
+
+#: logic.EventDetector:5 of
+msgid ""
+"LEAVE (RUN): outside ALERT_M for LEAVE_HOLD_MS, stamped at the first call "
+"outside, with the visit's closest distance and duration in s; RUN -> OFF "
+"also closes a visit."
+msgstr ""
+"LEAVE (RUN): mimo ALERT_M po dobu LEAVE_HOLD_MS, s časem prvního volání "
+"mimo, nejmenší vzdáleností během návštěvy a její délkou v s; návštěvu ukončí"
+" i přepnutí RUN -> OFF."
+
+#: logic.EventDetector:7 of
+msgid "SAMPLE (RUN): every SAMPLE_PERIOD_S."
+msgstr "SAMPLE (RUN): každých SAMPLE_PERIOD_S."
+
+#: logic.EventDetector:9 of
+msgid ""
+"Events are tuples (t_ms, kind, mode, d, d1, d2, zone, closest, duration_s); "
+"kind indexes EVENT_NAMES, and closest and duration_s are None except for "
+"LEAVE."
+msgstr ""
+"Události jsou n-tice (t_ms, kind, mode, d, d1, d2, zone, closest, "
+"duration_s); kind je index do EVENT_NAMES a closest a duration_s jsou None "
+"kromě LEAVE."
+
+#: logic.EventDetector.update:1 of
+msgid ""
+"Process one ranging slot (now_ms is ticks_ms; distances in m); return the "
+"new events in time order."
+msgstr ""
+"Zpracuje jeden slot měření (now_ms je ticks_ms; vzdálenosti v m) a vrátí "
+"nové události v časovém pořadí."

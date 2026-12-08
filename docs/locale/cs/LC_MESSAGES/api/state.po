@@ -1,0 +1,138 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/state.rst:2
+msgid "Shared state (``state``)"
+msgstr "Sdílený stav (``state``)"
+
+#: of state:1
+msgid "Shared state of the instrument and the queue of logged events."
+msgstr "Sdílený stav přístroje a fronta zaznamenaných událostí."
+
+#: of state:3
+msgid ""
+"Each State attribute has exactly one writer task. The ranging task adds "
+"events to the EventQueue, and the logger task uploads, drops and expires "
+"them. No lock is needed: asyncio never interrupts a method halfway."
+msgstr ""
+"Každý atribut State zapisuje právě jedna úloha. Úloha měření přidává "
+"události do EventQueue a úloha cloudu je odesílá, odebírá a maže staré. "
+"Zámek není potřeba: asyncio nikdy nepřeruší metodu v půlce."
+
+#: of state:7
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: of state.EventQueue:1
+msgid ""
+"Bounded, time-ordered queue of event tuples (from logic.EventDetector), "
+"oldest first."
+msgstr ""
+"Omezená fronta událostí (n-tic z logic.EventDetector) seřazená podle času, "
+"nejstarší první."
+
+#: ../../api/state.rst
+msgid "Parameters"
+msgstr "Parametry"
+
+#: of state.EventQueue:3
+msgid "the most events kept; when full, the oldest goes."
+msgstr ""
+"nejvyšší počet uložených událostí; když je fronta plná, nejstarší odpadne."
+
+#: of state.EventQueue:8
+msgid "events removed without being uploaded (overflow or expiry)."
+msgstr "události odebrané bez odeslání (přetečení nebo stáří)."
+
+#: of state.EventQueue
+msgid "type"
+msgstr "typ"
+
+#: of state.EventQueue:10
+msgid "int"
+msgstr ""
+
+#: of state.EventQueue.add:1
+msgid ""
+"Insert ev after every event with the same or an earlier t_ms; drop the "
+"oldest if full."
+msgstr ""
+"Vloží ev za všechny události se stejným nebo dřívějším t_ms; je-li fronta "
+"plná, nejstarší odebere."
+
+#: of state.EventQueue.add:3
+msgid ""
+"Usually that is the end; a LEAVE, stamped earlier, may go a few places back."
+msgstr ""
+"Obvykle je to konec fronty; LEAVE s dřívějším časem se může zařadit o pár "
+"míst zpět."
+
+#: of state.EventQueue.peek:1
+msgid ""
+"All queued events, oldest first (the queue's own list: don't modify it)."
+msgstr ""
+"Všechny události ve frontě, nejstarší první (vlastní seznam fronty: neměňte "
+"ho)."
+
+#: of state.EventQueue.drop:1
+msgid "Remove the n oldest events (all of them if fewer are queued)."
+msgstr "Odebere n nejstarších událostí (všechny, je-li jich ve frontě méně)."
+
+#: of state.EventQueue.expire:1
+msgid ""
+"Remove events older than 4 days at now_ms (ticks_ms) and count them in "
+"dropped."
+msgstr ""
+"Odebere události starší než 4 dny vzhledem k now_ms (ticks_ms) a připočte je"
+" do dropped."
+
+#: of state.State:1
+msgid "The single shared object. Each attribute has exactly one writer task."
+msgstr "Jediný sdílený objekt. Každý atribut zapisuje právě jedna úloha."
+
+#: of state.State:3
+msgid "mode_task: mode ('RUN' | 'OFF')."
+msgstr ""
+
+#: of state.State:4
+msgid ""
+"ranging_task: d1, d2, d (left, right, nearer; m or None), zone, last_event, "
+"faults S1 and S2, and events.add()."
+msgstr ""
+"ranging_task: d1, d2, d (levý, pravý, bližší; m nebo None), zone, "
+"last_event, poruchy S1 a S2 a events.add()."
+
+#: of state.State:6
+msgid "display_task: fault OLED."
+msgstr "display_task: porucha OLED."
+
+#: of state.State:7
+msgid ""
+"logger_task: wifi ('up' | 'connecting' | 'down'), synced, cloud ('ok' | "
+"'rej' | '--'), and events.peek(), drop(), expire()."
+msgstr ""
+"logger_task: wifi ('up' | 'connecting' | 'down'), synced, cloud ('ok' | "
+"'rej' | '--') a events.peek(), drop(), expire()."

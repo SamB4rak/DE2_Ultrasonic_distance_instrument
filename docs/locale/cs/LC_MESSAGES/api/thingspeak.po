@@ -1,0 +1,178 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/thingspeak.rst:2
+msgid "ThingSpeak upload (``thingspeak``)"
+msgstr "Odesílání do ThingSpeaku (``thingspeak``)"
+
+#: of thingspeak:1
+msgid "ThingSpeak upload of the time-stamped distance events."
+msgstr "Odesílání událostí s časem do ThingSpeaku."
+
+#: of thingspeak:3
+msgid ""
+"make_updates() turns queued events into bulk-update entries, one per second;"
+" bulk_post() sends them as one HTTP request through asyncio streams. Plain "
+"HTTP sends the write key unencrypted, so regenerate the key after the demo. "
+"The channel is public, so its log shows when someone was near the device. "
+"Credits: the channel and field use follow lab 7 of BPC-DE2 (FEKT VUT)."
+msgstr ""
+"make_updates() převede události z fronty na položky hromadné aktualizace, "
+"jednu za sekundu; bulk_post() je pošle jedním požadavkem HTTP přes proudy "
+"asyncio. Prosté HTTP posílá zápisový klíč nešifrovaně, proto klíč po ukázce "
+"vygenerujte znovu. Kanál je veřejný, takže z jeho záznamu je vidět, kdy byl "
+"někdo u přístroje. Zdroj: použití kanálu a polí vychází ze 7. cvičení BPC-"
+"DE2 (FEKT VUT)."
+
+#: of thingspeak:9
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: of thingspeak.ThingSpeak:1
+msgid "A ThingSpeak channel written through the bulk-update API."
+msgstr ""
+"Kanál ThingSpeak, do kterého se zapisuje přes API hromadné aktualizace (bulk"
+" update)."
+
+#: ../../api/thingspeak.rst
+msgid "Parameters"
+msgstr "Parametry"
+
+#: of thingspeak.ThingSpeak:3
+msgid "the channel's write API key; never printed."
+msgstr "zápisový klíč API kanálu; nikdy se nevypisuje."
+
+#: of thingspeak.ThingSpeak:5
+msgid "the channel number."
+msgstr "číslo kanálu."
+
+#: of thingspeak.ThingSpeak:7 thingspeak.ThingSpeak:9 thingspeak.ThingSpeak:11
+msgid ""
+"None uses THINGSPEAK_HOST, THINGSPEAK_PORT and HTTP_TIMEOUT_S (the limit for"
+" one whole request, in s)."
+msgstr ""
+"None znamená THINGSPEAK_HOST, THINGSPEAK_PORT a HTTP_TIMEOUT_S (limit pro "
+"celý jeden požadavek, v s)."
+
+#: of thingspeak.ThingSpeak.resolve:1
+msgid "Look up and cache the server's IP; True on success, False clears it."
+msgstr ""
+"Zjistí IP adresu serveru a uloží si ji; True při úspěchu, False ji smaže."
+
+#: of thingspeak.ThingSpeak.resolve:3
+msgid ""
+"Blocks: getaddrinfo() can take several seconds (about 7 s per DNS server "
+"that doesn't answer). Call it only after a (re)connect, or after "
+"HTTP_FAILS_BEFORE_RESOLVE failed uploads in a row."
+msgstr ""
+"Blokuje: getaddrinfo() může trvat několik sekund (asi 7 s za každý server "
+"DNS, který neodpoví). Volejte ji jen po (opětovném) připojení nebo po "
+"HTTP_FAILS_BEFORE_RESOLVE neúspěšných odesláních za sebou."
+
+#: of thingspeak.ThingSpeak.resolved:1
+msgid "True while an IP address is cached."
+msgstr "True, dokud je uložená IP adresa."
+
+#: of thingspeak.ThingSpeak.resolved
+msgid "type"
+msgstr "typ"
+
+#: of thingspeak.ThingSpeak.resolved:3
+msgid "bool"
+msgstr ""
+
+#: of thingspeak.ThingSpeak.bulk_post:1
+msgid ""
+"Send the updates from make_updates() as one HTTP/1.0 bulk-update POST, "
+"without blocking."
+msgstr ""
+"Pošle aktualizace z make_updates() jedním požadavkem HTTP/1.0 POST (bulk "
+"update), bez blokování."
+
+#: of thingspeak.ThingSpeak.bulk_post:3
+msgid ""
+"The whole exchange is limited to timeout_s, and the connection is always "
+"closed."
+msgstr "Celá komunikace je omezená na timeout_s a spojení se vždy uzavře."
+
+#: ../../api/thingspeak.rst
+msgid "Returns"
+msgstr "Vrací"
+
+#: of thingspeak.ThingSpeak.bulk_post:5
+msgid ""
+"True for 2xx with \"success\": true; False if rejected (4xx, or 2xx without "
+"success); None on a network error, timeout or no IP."
+msgstr ""
+"True pro 2xx se \"success\": true; False při odmítnutí (4xx, nebo 2xx bez "
+"success); None při chybě sítě, vypršení času nebo bez IP adresy."
+
+#: ../../api/thingspeak.rst
+msgid "Return type"
+msgstr "Typ návratové hodnoty"
+
+#: of thingspeak.make_updates:1
+msgid ""
+"Turn queued events (oldest first) into ThingSpeak updates, one per second; "
+"changes nothing."
+msgstr ""
+"Převede události z fronty (nejstarší první) na aktualizace pro ThingSpeak, "
+"jednu za sekundu; nic nemění."
+
+#: of thingspeak.make_updates:3
+msgid ""
+"Stamps are raised past after_s (the newest second already accepted), because"
+" ThingSpeak silently drops a stamp it already has."
+msgstr ""
+"Časy se posunou za after_s (nejnovější už přijatou sekundu), protože "
+"ThingSpeak čas, který už má, bez varování zahodí."
+
+#: of thingspeak.make_updates:5
+msgid ""
+"Only seconds older than LEAVE_HOLD_MS + 2 s are used, because a LEAVE "
+"arrives up to LEAVE_HOLD_MS after its own stamp."
+msgstr ""
+"Použijí se jen sekundy starší než LEAVE_HOLD_MS + 2 s, protože LEAVE "
+"přichází až LEAVE_HOLD_MS po svém vlastním čase."
+
+#: of thingspeak.make_updates:7
+msgid ""
+"Events of one second merge (ThingSpeak rejects equal stamps); a second is "
+"never split across batches of max_updates (None: UPLOAD_BATCH_MAX)."
+msgstr ""
+"Události jedné sekundy se sloučí (ThingSpeak stejné časy odmítne); jedna "
+"sekunda se nikdy nerozdělí mezi dávky po max_updates (None: "
+"UPLOAD_BATCH_MAX)."
+
+#: of thingspeak.make_updates:10
+msgid ""
+"(updates, n_used, last_s): the update dicts, how many events from the front "
+"went into them, the last update's second; ([], 0, None) if there are none or"
+" the clock isn't synced."
+msgstr ""
+"(updates, n_used, last_s): slovníky aktualizací, kolik událostí z čela "
+"fronty se do nich dostalo, a sekunda poslední aktualizace; ([], 0, None), "
+"pokud žádné nejsou nebo čas není nastavený."

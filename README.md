@@ -143,7 +143,7 @@ flowchart TD
   * [`lib/`](src/lib/) – převzatý ovladač displeje
 * [`tests/`](tests/) – krátké testy jednotlivých součástek na Picu
 * [`tools/deploy.py`](tools/deploy.py) – nahraje obsah `src/` do Pica
-* [`docs/`](docs/) – zdroje dokumentace kódu pro Sphinx (`conf.py`, `index.rst`, `api/`)
+* [`docs/`](docs/) – zdroje dokumentace kódu pro Sphinx (`conf.py`, `index.rst`, `api/`, český překlad v `locale/`)
 * [`docs/img/`](docs/img/) – blokové schéma, schémata zapojení a fotky
 
 ## Testy součástek
@@ -183,9 +183,9 @@ Naměřená data a události si můžete prohlédnout ve veřejném [kanálu Thi
 4. Po resetu se program spustí sám. Když při resetu držíte tlačítko, start se přeskočí a Pico zůstane volné pro testy a vývoj.
 
 ## Dokumentace kódu
-Dokumentace tříd a funkcí je na stránce [samb4rak.github.io/DE2_Ultrasonic_distance_instrument](https://samb4rak.github.io/DE2_Ultrasonic_distance_instrument/). Vytváří ji Sphinx z docstringů v `src/` a po každé změně kódu se sama obnoví. Na vlastním počítači ji sestavíte takto:
+Dokumentace tříd a funkcí je česky na stránce [samb4rak.github.io/DE2_Ultrasonic_distance_instrument](https://samb4rak.github.io/DE2_Ultrasonic_distance_instrument/) a anglicky na [samb4rak.github.io/DE2_Ultrasonic_distance_instrument/en](https://samb4rak.github.io/DE2_Ultrasonic_distance_instrument/en/). Vytváří ji Sphinx z docstringů v `src/` (český překlad je ve složce [`docs/locale/cs`](docs/locale/cs/)) a po každé změně kódu se sama obnoví. Na vlastním počítači ji sestavíte takto:
 1. `pip install -r docs/requirements.txt`
-2. `python -m sphinx -b html docs docs/_build/html`
+2. `python -m sphinx -b html -D language=cs docs docs/_build/html` (bez `-D language=cs` vznikne anglická verze)
 3. V prohlížeči otevřete `docs/_build/html/index.html`.
 
 ## Využití AI

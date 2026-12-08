@@ -1,0 +1,55 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/board.rst:2
+msgid "Pins (``board``)"
+msgstr "Piny (``board``)"
+
+#: board:1 of
+msgid "Pin map of the instrument (Pico WH on the DFRobot Pico Gravity board)."
+msgstr ""
+"Přiřazení pinů přístroje (Pico WH na rozšiřující desce DFRobot Pico "
+"Gravity)."
+
+#: board:3 of
+msgid ""
+"Pins are 3.3 V only: each HC-SR04 Echo goes through a 1 kOhm / 2 kOhm "
+"divider, and each Trig has 10 kOhm to GND. The HC-SR04s and the relay run "
+"from VBUS 5 V (Pico pin 40); the relay contacts stay unwired. GP23-25 and "
+"GP29 are the Wi-Fi chip's."
+msgstr ""
+"Piny snesou jen 3,3 V: každý výstup Echo senzoru HC-SR04 vede přes dělič 1 "
+"kΩ / 2 kΩ a každý vstup Trig má 10 kΩ na GND. Senzory HC-SR04 a relé se "
+"napájejí z VBUS 5 V (pin 40 Pica); kontakty relé zůstávají nezapojené. "
+"GP23–25 a GP29 patří čipu Wi-Fi."
+
+#: board:7 of
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: ../../api/board.rst:6
+msgid "Pin numbers and options:"
+msgstr "Čísla pinů a volby:"

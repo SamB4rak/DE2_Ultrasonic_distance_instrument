@@ -1,0 +1,148 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/hcsr04.rst:2
+msgid "Ultrasonic sensor (``hcsr04``)"
+msgstr "Ultrazvukový senzor (``hcsr04``)"
+
+#: hcsr04:1 of
+msgid ""
+"Driver for the HC-SR04 ultrasonic sensor: measures the Echo pulse in µs."
+msgstr "Ovladač ultrazvukového senzoru HC-SR04: měří délku impulzu Echo v µs."
+
+#: hcsr04:3 of
+msgid ""
+"start() sends the Trig pulse; a hard IRQ stores the Echo edge times in a "
+"preallocated array; after an awaited ECHO_WAIT_MS, result() classifies them."
+" An Echo that is disconnected (NO_RISE) or stuck HIGH (BUSY) makes the "
+"sensor faulty."
+msgstr ""
+"start() vyšle impulz Trig; tvrdé přerušení (hard IRQ) uloží časy hran "
+"signálu Echo do předem vytvořeného pole; po uplynutí ECHO_WAIT_MS je "
+"result() vyhodnotí. Odpojený výstup Echo (NO_RISE) nebo Echo trvale v log. 1"
+" (BUSY) senzor označí jako vadný."
+
+#: hcsr04:7 of
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: hcsr04.HCSR04:1 of
+msgid ""
+"One HC-SR04 sensor: Trig output, Echo input (behind its divider) with an "
+"edge interrupt."
+msgstr ""
+"Jeden senzor HC-SR04: výstup Trig, vstup Echo (za děličem napětí) s "
+"přerušením na hranách."
+
+#: ../../api/hcsr04.rst
+msgid "Parameters"
+msgstr "Parametry"
+
+#: hcsr04.HCSR04:3 of
+msgid "GPIO numbers."
+msgstr "Čísla GPIO."
+
+#: hcsr04.HCSR04:5 of
+msgid "a short label, e.g. \"L\" or \"R\"."
+msgstr "krátké označení, např. „L“ nebo „R“."
+
+#: hcsr04.HCSR04:8 of
+msgid ""
+"Outcomes: OK (valid echo time), NO_TARGET (rise but no fall in time, nothing"
+" within about 5 m), NO_RISE (no edge: wiring or sensor fault), BUSY (Echo "
+"still HIGH before Trig, so not pinged)."
+msgstr ""
+"Výsledky: OK (platná doba ozvěny), NO_TARGET (náběžná hrana, ale sestupná "
+"včas nepřišla: do zhruba 5 m nic není), NO_RISE (žádná hrana: chyba zapojení"
+" nebo senzoru), BUSY (Echo je před impulzem Trig stále v log. 1, takže se "
+"neměřilo)."
+
+#: hcsr04.HCSR04.start:1 of
+msgid ""
+"Arm the capture and send the 10 µs Trig pulse (the only blocking call)."
+msgstr ""
+"Připraví zachytávání hran a vyšle impulz Trig dlouhý 10 µs (jediné blokující"
+" volání)."
+
+#: ../../api/hcsr04.rst
+msgid "Returns"
+msgstr "Vrací"
+
+#: hcsr04.HCSR04.start:3 of
+msgid ""
+"True if triggered; False if Echo was already HIGH (BUSY, counts towards "
+"faulty)."
+msgstr ""
+"True, pokud se impulz vyslal; False, pokud bylo Echo už v log. 1 (BUSY, "
+"počítá se do poruchy)."
+
+#: ../../api/hcsr04.rst
+msgid "Return type"
+msgstr "Typ návratové hodnoty"
+
+#: hcsr04.HCSR04.result:1 of
+msgid ""
+"Disarm and classify the edges: (OK, echo_us) if 0 < echo_us <= "
+"ECHO_TIMEOUT_US, else (NO_TARGET, 0) or (NO_RISE, 0)."
+msgstr ""
+"Ukončí zachytávání a vyhodnotí hrany: (OK, echo_us), pokud 0 < echo_us <= "
+"ECHO_TIMEOUT_US, jinak (NO_TARGET, 0) nebo (NO_RISE, 0)."
+
+#: hcsr04.HCSR04.result:3 of
+msgid "NO_RISE counts towards faulty; OK and NO_TARGET reset the count."
+msgstr "NO_RISE se počítá do poruchy; OK a NO_TARGET počítadlo vynulují."
+
+#: hcsr04.HCSR04.ping:1 of
+msgid ""
+"Trigger, await wait_ms (None or 0: ECHO_WAIT_MS), then return result(); "
+"(BUSY, 0) at once if busy."
+msgstr ""
+"Vyšle impulz, počká wait_ms (None nebo 0: ECHO_WAIT_MS) a vrátí result(); "
+"je-li senzor obsazený, hned vrátí (BUSY, 0)."
+
+#: hcsr04.HCSR04.faulty:1 of
+msgid "True after FAULT_AFTER NO_RISE or BUSY outcomes in a row."
+msgstr "True po FAULT_AFTER výsledcích NO_RISE nebo BUSY za sebou."
+
+#: hcsr04.HCSR04.faulty hcsr04.HCSR04.name of
+msgid "type"
+msgstr "typ"
+
+#: hcsr04.HCSR04.faulty:3 of
+msgid "bool"
+msgstr ""
+
+#: hcsr04.HCSR04.name:1 of
+msgid "the sensor's label."
+msgstr "označení senzoru."
+
+#: hcsr04.HCSR04.name:3 of
+msgid "str"
+msgstr ""
+
+#: hcsr04.HCSR04.deinit:1 of
+msgid "Disable the Echo interrupt and leave Trig LOW."
+msgstr "Vypne přerušení od Echo a nechá Trig v log. 0."

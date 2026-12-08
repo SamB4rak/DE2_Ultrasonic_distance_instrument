@@ -1,0 +1,51 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/settings.rst:2
+msgid "Settings (``settings``)"
+msgstr "Nastavení (``settings``)"
+
+#: of settings:1
+msgid "Settings of the instrument, grouped by part."
+msgstr "Nastavení přístroje, rozdělené podle částí."
+
+#: of settings:3
+msgid ""
+"Times (``*_MS``, ``*_US``, ``*_S``) are whole numbers, because the Pico's "
+"timing functions don't accept floats; convert seconds with ``* 1000``. "
+"Distances are in metres, colours are ``(r, g, b)`` with values 0-255."
+msgstr ""
+"Časy (``*_MS``, ``*_US``, ``*_S``) jsou celá čísla, protože časové funkce "
+"Pica nepřijímají desetinná čísla; sekundy se převádějí pomocí ``* 1000``. "
+"Vzdálenosti jsou v metrech, barvy jsou ``(r, g, b)`` s hodnotami 0–255."
+
+#: of settings:7
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: ../../api/settings.rst:6
+msgid "All settings, with their values and comments:"
+msgstr "Všechna nastavení s hodnotami a komentáři:"

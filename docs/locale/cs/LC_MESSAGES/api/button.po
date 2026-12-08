@@ -1,0 +1,89 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/button.rst:2
+msgid "Button (``button``)"
+msgstr "Tlačítko (``button``)"
+
+#: button:1 of
+msgid "Driver for the push button that switches between RUN and OFF."
+msgstr "Ovladač tlačítka, které přepíná mezi RUN a OFF."
+
+#: button:3 of
+msgid ""
+"Active low with the internal pull-up, polled every BUTTON_POLL_MS. A new "
+"level counts after it has been stable for BUTTON_DEBOUNCE_MS; each press is "
+"reported once. Credits: based on our Button class from lab 3 of BPC-DE2 "
+"(FEKT VUT)."
+msgstr ""
+"Aktivní v log. 0 s vnitřním pull-up rezistorem, čte se každých "
+"BUTTON_POLL_MS. Nová úroveň platí, až když je stabilní po dobu "
+"BUTTON_DEBOUNCE_MS; každý stisk se ohlásí jednou. Zdroj: vychází z naší "
+"třídy Button ze 3. cvičení BPC-DE2 (FEKT VUT)."
+
+#: button:7 of
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: button.Button:1 of
+msgid "A debounced, active-low push button on one GPIO."
+msgstr "Tlačítko na jednom GPIO, aktivní v log. 0, s ošetřenými zákmity."
+
+#: ../../api/button.rst
+msgid "Parameters"
+msgstr "Parametry"
+
+#: button.Button:3 of
+msgid "GPIO number; the other side of the button goes to GND."
+msgstr "Číslo GPIO; druhý vývod tlačítka vede na GND."
+
+#: button.Button:5 of
+msgid "stable time in ms; None uses settings.BUTTON_DEBOUNCE_MS."
+msgstr "doba ustálení v ms; None znamená settings.BUTTON_DEBOUNCE_MS."
+
+#: button.Button:8 of
+msgid "A button already held at start-up gives no press until it is released."
+msgstr "Tlačítko držené už při startu nehlásí stisk, dokud se nepustí."
+
+#: button.Button.poll:1 of
+msgid ""
+"Read the pin at now_ms (ticks_ms; None reads the clock); True exactly once "
+"per press."
+msgstr ""
+"Přečte pin v čase now_ms (ticks_ms; None přečte hodiny); vrátí True přesně "
+"jednou za stisk."
+
+#: button.Button.is_down:1 of
+msgid "True while the debounced state is pressed."
+msgstr "True, dokud je ustálený stav stisknutý."
+
+#: button.Button.held_at_boot:1 of
+msgid ""
+"True if the button on GPIO pin is held now; used at start-up to skip the "
+"program."
+msgstr ""
+"True, pokud je tlačítko na pinu GPIO právě stisknuté; při startu tak lze "
+"program přeskočit."

@@ -1,0 +1,99 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/rgb_led.rst:2
+msgid "RGB LED (``rgb_led``)"
+msgstr "RGB LED (``rgb_led``)"
+
+#: of rgb_led:1
+msgid "Driver for the RGB LED module that shows the zone colour."
+msgstr "Ovladač modulu RGB LED, který ukazuje barvu zóny."
+
+#: of rgb_led:3
+msgid ""
+"Each channel is set by PWM from 0 to 255, so mixed colours like yellow can "
+"be tuned. All channels share one PWM frequency (GP12 and GP13 are on the "
+"same PWM slice). Credits: based on our RGBLed class from lab 3 of BPC-DE2 "
+"(FEKT VUT), extended to PWM."
+msgstr ""
+"Každý kanál se nastavuje přes PWM od 0 do 255, takže jde doladit i míchané "
+"barvy, třeba žlutou. Všechny kanály mají stejnou frekvenci PWM (GP12 a GP13 "
+"jsou ve stejném bloku PWM). Zdroj: vychází z naší třídy RGBLed ze 3. cvičení"
+" BPC-DE2 (FEKT VUT), rozšířené o PWM."
+
+#: of rgb_led:7
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: of rgb_led.RGBLed:1
+msgid ""
+"An RGB LED on three PWM pins (GPIO numbers), one 0-255 value per channel; it"
+" starts off."
+msgstr ""
+"RGB LED na třech pinech s PWM (čísla GPIO), pro každý kanál hodnota 0–255; "
+"po startu nesvítí."
+
+#: ../../api/rgb_led.rst
+msgid "Parameters"
+msgstr "Parametry"
+
+#: of rgb_led.RGBLed:3
+msgid "PWM frequency in Hz; None uses settings.PWM_FREQ_HZ."
+msgstr "Frekvence PWM v Hz; None znamená settings.PWM_FREQ_HZ."
+
+#: of rgb_led.RGBLed:5
+msgid "True inverts the duty; None uses board.RGB_COMMON_ANODE."
+msgstr ""
+"True obrátí střídu (společná anoda); None znamená board.RGB_COMMON_ANODE."
+
+#: of rgb_led.RGBLed.color:1
+msgid ""
+"Show a colour rgb = (r, g, b), each clamped to 0-255; duty_u16 = value * "
+"257."
+msgstr ""
+"Rozsvítí barvu rgb = (r, g, b), každou složku omezenou na 0–255; duty_u16 = "
+"hodnota * 257."
+
+#: of rgb_led.RGBLed.off:1
+msgid "Turn all three channels off."
+msgstr "Vypne všechny tři kanály."
+
+#: of rgb_led.RGBLed.current:1
+msgid "the last (r, g, b) set, after clamping."
+msgstr "naposledy nastavené (r, g, b) po omezení."
+
+#: of rgb_led.RGBLed.current
+msgid "type"
+msgstr "typ"
+
+#: of rgb_led.RGBLed.current:3
+msgid "tuple"
+msgstr ""
+
+#: of rgb_led.RGBLed.deinit:1
+msgid ""
+"Turn the LED off, then stop the PWM outputs (the pins are then undriven)."
+msgstr "Zhasne LED a pak vypne výstupy PWM (piny pak nic neřídí)."

@@ -1,0 +1,88 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/relay.rst:2
+msgid "Relay (``relay``)"
+msgstr "Relé (``relay``)"
+
+#: of relay:1
+msgid ""
+"Driver for the relay module, which clicks once per flash of the RGB LED."
+msgstr "Ovladač modulu relé, které cvakne při každém bliknutí RGB LED."
+
+#: of relay:3
+msgid ""
+"Our SRD-05VDC-SL-C board switches on with LOW on IN; active-high boards work"
+" too. The relay is rated for 5 operations per second, so callers start "
+"pulses at least 200 ms apart. Nothing is connected to the contacts."
+msgstr ""
+"Náš modul s relé SRD-05VDC-SL-C sepne při log. 0 na vstupu IN; fungují i "
+"moduly spínané log. 1. Relé snese 5 sepnutí za sekundu, proto volající "
+"začínají impulzy nejméně 200 ms od sebe. Na kontaktech relé není nic "
+"zapojeno."
+
+#: of relay:7
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: of relay.Relay:1
+msgid "A relay module on one GPIO; it starts off."
+msgstr "Modul relé na jednom GPIO; po startu je vypnutý."
+
+#: ../../api/relay.rst
+msgid "Parameters"
+msgstr "Parametry"
+
+#: of relay.Relay:3
+msgid "GPIO number of the module's IN pin."
+msgstr "Číslo GPIO, na kterém je vstup IN modulu."
+
+#: of relay.Relay:5
+msgid "True if LOW switches it on; None uses board.RELAY_ACTIVE_LOW."
+msgstr "True, pokud relé sepne log. 0; None znamená board.RELAY_ACTIVE_LOW."
+
+#: of relay.Relay.on:1
+msgid "Energise the coil."
+msgstr "Sepne relé."
+
+#: of relay.Relay.off:1
+msgid "Release the coil."
+msgstr "Rozepne relé."
+
+#: of relay.Relay.is_on:1
+msgid "True if the coil is energised, whatever the polarity."
+msgstr "True, pokud je relé sepnuté, bez ohledu na polaritu."
+
+#: of relay.Relay.pulse:1
+msgid ""
+"Switch on for ms milliseconds (None or 0: settings.RELAY_PULSE_MS), then "
+"off."
+msgstr ""
+"Sepne na ms milisekund (None nebo 0: settings.RELAY_PULSE_MS) a pak rozepne."
+
+#: of relay.Relay.pulse:3
+msgid "The relay ends up off even if the task is cancelled during the pulse."
+msgstr "Relé skončí rozepnuté, i když se úloha během impulzu zruší."

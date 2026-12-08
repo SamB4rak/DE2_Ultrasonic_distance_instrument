@@ -1,0 +1,71 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, S. Barák, D. Blumaier, S. Breza, D. Bureš
+# This file is distributed under the same license as the Ultrasonic distance
+# instrument package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Ultrasonic distance instrument\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:08+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: cs\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n >= 2 && n <= 4 ? 1 : 2);\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: ../../api/main.rst:2
+msgid "Start-up (``main``)"
+msgstr "Spuštění (``main``)"
+
+#: main:1 of
+msgid "Entry point of the instrument on the Pico."
+msgstr "Vstupní bod programu na Picu."
+
+#: main:3 of
+msgid ""
+"run() builds the hardware (the relay first, already off) and runs the "
+"asyncio tasks until an error stops them; the relay and LED always end off. "
+"Hold the button during reset to skip the start. Without config.py there is "
+"no cloud log."
+msgstr ""
+"run() nastaví hardware (nejdřív relé, rovnou vypnuté) a spustí úlohy "
+"asyncio, dokud je nezastaví chyba; na konci vždy vypne relé i LED. Když při "
+"resetu držíte tlačítko, start se přeskočí. Bez config.py se nic neodesílá do"
+" cloudu."
+
+#: main:7 of
+msgid ""
+"Part of the BPC-DE2 ultrasonic distance instrument (S. Barák, D. Blumaier, "
+"S. Breza, D. Bureš), 2026."
+msgstr ""
+"Součást ultrazvukového měřiče vzdálenosti z předmětu BPC-DE2 (S. Barák, D. "
+"Blumaier, S. Breza, D. Bureš), 2026."
+
+#: main.run:1 of
+msgid ""
+"Start the instrument; any error is printed and shown on a fatal screen."
+msgstr ""
+"Spustí přístroj; každou chybu vypíše a ukáže na obrazovce fatální chyby."
+
+#: main.run:3 of
+msgid ""
+"Never calls ``sys.exit()``: on MicroPython it soft-reboots and would run "
+"main.py again."
+msgstr ""
+"Nikdy nevolá ``sys.exit()``: v MicroPythonu by to provedlo měkký restart a "
+"main.py by se spustil znovu."
+
+#: main.main:1 of
+msgid ""
+"Run every task until one of them raises; the logger runs only if wifi is "
+"given."
+msgstr ""
+"Spustí všechny úlohy a nechá je běžet, dokud některá nevyvolá výjimku; úloha"
+" cloudu běží, jen když je zadané wifi."

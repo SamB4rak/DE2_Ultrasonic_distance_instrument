@@ -1,4 +1,5 @@
-# Builds the Sphinx documentation and publishes it on GitHub Pages.
+# Builds the Sphinx documentation and publishes it on GitHub Pages:
+# Czech at the site root, English under en/.
 name: Docs
 
 on:
@@ -25,7 +26,8 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install -r docs/requirements.txt
-      - run: python -m sphinx -W -b html docs docs/_build/html
+      - run: python -m sphinx -W -b html -D language=cs docs docs/_build/html
+      - run: python -m sphinx -W -b html docs docs/_build/html/en
       - uses: actions/upload-pages-artifact@v4
         with:
           path: docs/_build/html
