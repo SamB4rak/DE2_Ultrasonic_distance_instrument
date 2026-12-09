@@ -39,13 +39,19 @@ Události se ukládají s časem z internetu (NTP) a každých 20 s se odešlou 
 | `LEAVE` | objekt je 3 s dál než 1 m nebo zmizel; zapíše se i nejmenší vzdálenost a doba přítomnosti |
 | `MODE` | tlačítkem se měření zapnulo nebo vypnulo |
 
-[Kanál ThingSpeak](https://thingspeak.mathworks.com/channels/3588355) má 7 polí:
-* Vzdálenost
-* Levý a pravý senzor (v metrech)
-* Zóna
-* Událost
-* Nejmenší vzdálenost (m)
-* Doba přítomnosti (s)
+[Kanál ThingSpeak](https://thingspeak.mathworks.com/channels/3588355) má 7 polí. Hodnoty se zapisují jen při události, proto jsou body v grafech nepravidelně.
+
+| **Pole** | **Co ukazuje** |
+| :--- | :--- |
+| 1 Vzdálenost | bližší z obou senzorů (m), podle ní se určuje zóna |
+| 2 Levý senzor L | vzdálenost překážky vlevo (m) |
+| 3 Pravý senzor R | vzdálenost překážky vpravo (m) |
+| 4 Zóna | 0 volno, 1 daleko, 2 středně, 3 blízko |
+| 5 Událost | 0 `SAMPLE`, 1 `ZONE`, 2 `ENTER`, 3 `LEAVE`, 4 `MODE` |
+| 6 Nejmenší vzdálenost | nejbližší vzdálenost během návštěvy (m), jen u `LEAVE` |
+| 7 Doba přítomnosti | jak dlouho byl objekt blíž než 1 m (s), jen u `LEAVE` |
+
+Když je překážka jen před jedním senzorem, má on menší hodnotu než druhý. Chybějící bod znamená, že senzor v dosahu nic nezachytil. Graf *Levý a pravý senzor* na stránce kanálu ukazuje oba senzory spolu.
 
 ## Princip měření
 Pico pošle na vstup *Trig* impulz dlouhý 10 µs. Senzor vyšle osm ultrazvukových pulzů o frekvenci 40 kHz a výstup *Echo* drží v log. 1, dokud se ozvěna od překážky nevrátí. Délka impulzu *Echo* je tedy doba *t*, za kterou zvuk doletí k překážce a zpět, proto se dělí dvěma:
