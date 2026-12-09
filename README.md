@@ -172,15 +172,17 @@ Přístroj v provozu 26. 11. 2026. Displej ukazuje vzdálenosti z obou senzorů,
 
 https://github.com/user-attachments/assets/d93a8b83-8759-4430-9d88-48450a57c60f
 
-Sestava 2. 12. 2026: senzory s děliči napětí, displej s Picem na rozšiřující desce a modul relé.
+Senzory s děliči napětí, displej za běhu programu a modul relé.
 
 <p>
   <img src="docs/img/photo-sensors.jpg" width="32%" alt="Dva senzory HC-SR04 s děliči napětí">
-  <img src="docs/img/photo-display.jpg" width="32%" alt="Displej OLED a Raspberry Pi Pico W na rozšiřující desce">
+  <img src="docs/img/IMG_5606.jpeg" width="32%" alt="Displej OLED za běhu programu">
   <img src="docs/img/photo-relay.jpg" width="32%" alt="Modul relé">
 </p>
 
 Naměřená data a události si můžete prohlédnout ve veřejném [kanálu ThingSpeak](https://thingspeak.mathworks.com/channels/3588355).
+
+[Plakát projektu](docs/img/Ultrasonic_distance_instrument_poster.png)
 
 ## Spuštění
 1. Do Pica nahrajte firmware [MicroPython 1.29.0 pro Pico W](https://micropython.org/download/RPI_PICO_W/).
